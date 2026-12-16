@@ -5,51 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Midnight Treaty — Interactive Linguistic Mystery</title>
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  
   <!-- Literary & UI Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Cinzel', 'Georgia', 'serif'],
-            serif: ['Lora', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            midnight: {
-              950: '#080b10',
-              900: '#0f141d',
-              800: '#161e2b',
-              700: '#232f42',
-            },
-            parchment: {
-              50: '#fdfbf7',
-              100: '#f5efe4',
-              200: '#e8dcc7',
-              300: '#d4c1a1',
-            },
-            brass: {
-              300: '#f3d98b',
-              400: '#e5c158',
-              500: '#d4af37',
-              600: '#b08d26',
-            },
-            crimson: {
-              600: '#9b2226',
-              700: '#7f1d1d',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  
 
   <style>
     body {
@@ -199,6 +161,20 @@
       border-bottom: 2px solid;
       border-right: 2px solid;
     }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-passage, .svg-lantern, .svg-mist { animation: none !important; }
+    }
+    #scene-art { position: relative; overflow: hidden; }
+    #scene-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(ellipse at center, transparent 55%, rgba(5, 8, 17, 0.5) 100%); }
+    #scene-art[data-art="strekov_train"]::before,#scene-art[data-art="dolni_zleb"]::before { content: ""; position: absolute; inset: -20% -10%; pointer-events: none; z-index: 2; opacity: 0.45; background: repeating-linear-gradient(105deg, transparent 0 14px, rgba(190, 210, 240, 0.18) 14px 15px); animation: rainDrift 1.1s linear infinite; }
+    @keyframes rainDrift { to { transform: translate(-30px, 60px); } }
+    @media (prefers-reduced-motion: reduce) { #scene-art::before { animation: none !important; } }
+  </style>
+  <style>/* Tailwind CSS (prebuilt, works offline) */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-3{left:.75rem}.right-5{right:1.25rem}.top-0{top:0}.top-1\/2{top:50%}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:.125rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-10{height:2.5rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-auto{height:auto}.h-full{height:100%}.max-h-48{max-height:12rem}.max-h-\[88vh\]{max-height:88vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:.5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[180px\]{min-width:180px}.min-w-\[740px\]{min-width:740px}.min-w-\[84px\]{min-width:84px}.min-w-\[92px\]{min-width:92px}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.translate-y-0{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px}.translate-y-24{--tw-translate-y:6rem}.transform,.translate-y-24{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-parchment-300\/60>:not([hidden])~:not([hidden]){border-color:hsla(38,37%,73%,.6)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-brass-500{--tw-border-opacity:1;border-color:rgb(212 175 55/var(--tw-border-opacity,1))}.border-brass-500\/25{border-color:rgba(212,175,55,.25)}.border-brass-500\/35{border-color:rgba(212,175,55,.35)}.border-brass-500\/40{border-color:rgba(212,175,55,.4)}.border-brass-500\/45{border-color:rgba(212,175,55,.45)}.border-brass-500\/50{border-color:rgba(212,175,55,.5)}.border-brass-500\/60{border-color:rgba(212,175,55,.6)}.border-brass-500\/70{border-color:rgba(212,175,55,.7)}.border-crimson-600\/40{border-color:rgba(155,34,38,.4)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-midnight-700{--tw-border-opacity:1;border-color:rgb(35 47 66/var(--tw-border-opacity,1))}.border-parchment-300{--tw-border-opacity:1;border-color:rgb(212 193 161/var(--tw-border-opacity,1))}.border-parchment-300\/60{border-color:hsla(38,37%,73%,.6)}.border-parchment-300\/70{border-color:hsla(38,37%,73%,.7)}.border-parchment-300\/80{border-color:hsla(38,37%,73%,.8)}.border-transparent{border-color:transparent}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-brass-400{--tw-bg-opacity:1;background-color:rgb(229 193 88/var(--tw-bg-opacity,1))}.bg-brass-500{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.bg-brass-500\/10{background-color:rgba(212,175,55,.1)}.bg-brass-500\/15{background-color:rgba(212,175,55,.15)}.bg-brass-500\/20{background-color:rgba(212,175,55,.2)}.bg-crimson-600{--tw-bg-opacity:1;background-color:rgb(155 34 38/var(--tw-bg-opacity,1))}.bg-crimson-600\/15{background-color:rgba(155,34,38,.15)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-midnight-800{--tw-bg-opacity:1;background-color:rgb(22 30 43/var(--tw-bg-opacity,1))}.bg-midnight-950{--tw-bg-opacity:1;background-color:rgb(8 11 16/var(--tw-bg-opacity,1))}.bg-parchment-100{--tw-bg-opacity:1;background-color:rgb(245 239 228/var(--tw-bg-opacity,1))}.bg-parchment-100\/60{background-color:hsla(39,46%,93%,.6)}.bg-parchment-100\/70{background-color:hsla(39,46%,93%,.7)}.bg-parchment-200\/35{background-color:hsla(38,42%,85%,.35)}.bg-parchment-200\/40{background-color:hsla(38,42%,85%,.4)}.bg-parchment-200\/45{background-color:hsla(38,42%,85%,.45)}.bg-parchment-200\/50{background-color:hsla(38,42%,85%,.5)}.bg-parchment-200\/60{background-color:hsla(38,42%,85%,.6)}.bg-parchment-200\/65{background-color:hsla(38,42%,85%,.65)}.bg-parchment-200\/70{background-color:hsla(38,42%,85%,.7)}.bg-parchment-200\/75{background-color:hsla(38,42%,85%,.75)}.bg-parchment-200\/80{background-color:hsla(38,42%,85%,.8)}.bg-parchment-200\/85{background-color:hsla(38,42%,85%,.85)}.bg-parchment-300{--tw-bg-opacity:1;background-color:rgb(212 193 161/var(--tw-bg-opacity,1))}.bg-parchment-50{--tw-bg-opacity:1;background-color:rgb(253 251 247/var(--tw-bg-opacity,1))}.bg-parchment-50\/90{background-color:hsla(40,60%,98%,.9)}.bg-parchment-50\/95{background-color:hsla(40,60%,98%,.95)}.bg-slate-500\/15{background-color:rgba(100,116,139,.15)}.bg-slate-500\/20{background-color:rgba(100,116,139,.2)}.bg-slate-500\/25{background-color:rgba(100,116,139,.25)}.bg-slate-500\/40{background-color:rgba(100,116,139,.4)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-midnight-800{--tw-gradient-from:#161e2b var(--tw-gradient-from-position);--tw-gradient-to:rgba(22,30,43,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-midnight-900{--tw-gradient-to:#0f141d var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:.25rem}.pl-9{padding-left:2.25rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-display{font-family:Cinzel,Georgia,serif}.font-mono{font-family:JetBrains Mono,monospace}.font-sans{font-family:Inter,system-ui,sans-serif}.font-serif{font-family:Lora,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9\.5px\]{font-size:9.5px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-brass-400{--tw-text-opacity:1;color:rgb(229 193 88/var(--tw-text-opacity,1))}.text-brass-600{--tw-text-opacity:1;color:rgb(176 141 38/var(--tw-text-opacity,1))}.text-crimson-600{--tw-text-opacity:1;color:rgb(155 34 38/var(--tw-text-opacity,1))}.text-crimson-700{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-emerald-900\/90{color:rgba(6,78,59,.9)}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34/var(--tw-text-opacity,1))}.text-midnight-950{--tw-text-opacity:1;color:rgb(8 11 16/var(--tw-text-opacity,1))}.text-parchment-100{--tw-text-opacity:1;color:rgb(245 239 228/var(--tw-text-opacity,1))}.text-parchment-200{--tw-text-opacity:1;color:rgb(232 220 199/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-amber-500{accent-color:#f59e0b}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-65{opacity:.65}.opacity-75{opacity:.75}.opacity-85{opacity:.85}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-brass-500\/30 ::-moz-selection{background-color:rgba(212,175,55,.3)}.selection\:bg-brass-500\/30 ::selection{background-color:rgba(212,175,55,.3)}.selection\:bg-brass-500\/30::-moz-selection{background-color:rgba(212,175,55,.3)}.selection\:bg-brass-500\/30::selection{background-color:rgba(212,175,55,.3)}.placeholder\:font-normal::-moz-placeholder{font-weight:400}.placeholder\:font-normal::placeholder{font-weight:400}.placeholder\:text-slate-500::-moz-placeholder{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.placeholder\:text-slate-500::placeholder{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.hover\:border-brass-500:hover{--tw-border-opacity:1;border-color:rgb(212 175 55/var(--tw-border-opacity,1))}.hover\:border-brass-500\/50:hover{border-color:rgba(212,175,55,.5)}.hover\:border-brass-500\/60:hover{border-color:rgba(212,175,55,.6)}.hover\:bg-black\/10:hover{background-color:rgba(0,0,0,.1)}.hover\:bg-brass-400:hover{--tw-bg-opacity:1;background-color:rgb(229 193 88/var(--tw-bg-opacity,1))}.hover\:bg-brass-500\/15:hover{background-color:rgba(212,175,55,.15)}.hover\:bg-brass-500\/25:hover{background-color:rgba(212,175,55,.25)}.hover\:bg-brass-500\/30:hover{background-color:rgba(212,175,55,.3)}.hover\:bg-emerald-500\/25:hover{background-color:rgba(16,185,129,.25)}.hover\:bg-parchment-300\/60:hover{background-color:hsla(38,37%,73%,.6)}.hover\:bg-parchment-300\/70:hover{background-color:hsla(38,37%,73%,.7)}.hover\:text-crimson-600:hover{--tw-text-opacity:1;color:rgb(155 34 38/var(--tw-text-opacity,1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.focus\:border-brass-500:focus{--tw-border-opacity:1;border-color:rgb(212 175 55/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-brass-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(212 175 55/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:.4}.group:hover .group-hover\:bg-brass-500{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.group:hover .group-hover\:text-midnight-950{--tw-text-opacity:1;color:rgb(8 11 16/var(--tw-text-opacity,1))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:divide-midnight-700\/70:is(.dark *)>:not([hidden])~:not([hidden]){border-color:rgba(35,47,66,.7)}.dark\:border-midnight-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(35 47 66/var(--tw-border-opacity,1))}.dark\:border-midnight-700\/70:is(.dark *){border-color:rgba(35,47,66,.7)}.dark\:border-midnight-700\/80:is(.dark *){border-color:rgba(35,47,66,.8)}.dark\:bg-brass-500\/20:is(.dark *){background-color:rgba(212,175,55,.2)}.dark\:bg-midnight-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(22 30 43/var(--tw-bg-opacity,1))}.dark\:bg-midnight-800\/40:is(.dark *){background-color:rgba(22,30,43,.4)}.dark\:bg-midnight-800\/50:is(.dark *){background-color:rgba(22,30,43,.5)}.dark\:bg-midnight-800\/55:is(.dark *){background-color:rgba(22,30,43,.55)}.dark\:bg-midnight-800\/60:is(.dark *){background-color:rgba(22,30,43,.6)}.dark\:bg-midnight-800\/80:is(.dark *){background-color:rgba(22,30,43,.8)}.dark\:bg-midnight-800\/85:is(.dark *){background-color:rgba(22,30,43,.85)}.dark\:bg-midnight-800\/90:is(.dark *){background-color:rgba(22,30,43,.9)}.dark\:bg-midnight-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 20 29/var(--tw-bg-opacity,1))}.dark\:bg-midnight-900\/90:is(.dark *){background-color:rgba(15,20,29,.9)}.dark\:bg-midnight-900\/95:is(.dark *){background-color:rgba(15,20,29,.95)}.dark\:bg-midnight-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(8 11 16/var(--tw-bg-opacity,1))}.dark\:bg-midnight-950\/50:is(.dark *){background-color:rgba(8,11,16,.5)}.dark\:bg-midnight-950\/60:is(.dark *){background-color:rgba(8,11,16,.6)}.dark\:bg-midnight-950\/70:is(.dark *){background-color:rgba(8,11,16,.7)}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.dark\:text-brass-300:is(.dark *){--tw-text-opacity:1;color:rgb(243 217 139/var(--tw-text-opacity,1))}.dark\:text-brass-400:is(.dark *){--tw-text-opacity:1;color:rgb(229 193 88/var(--tw-text-opacity,1))}.dark\:text-emerald-100:is(.dark *){--tw-text-opacity:1;color:rgb(209 250 229/var(--tw-text-opacity,1))}.dark\:text-emerald-200:is(.dark *){--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.dark\:text-emerald-200\/90:is(.dark *){color:rgba(167,243,208,.9)}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.dark\:text-parchment-100:is(.dark *){--tw-text-opacity:1;color:rgb(245 239 228/var(--tw-text-opacity,1))}.dark\:text-parchment-200:is(.dark *){--tw-text-opacity:1;color:rgb(232 220 199/var(--tw-text-opacity,1))}.dark\:text-parchment-50:is(.dark *){--tw-text-opacity:1;color:rgb(253 251 247/var(--tw-text-opacity,1))}.dark\:text-red-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.dark\:text-red-400:is(.dark *){--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.dark\:hover\:bg-brass-500\/15:hover:is(.dark *){background-color:rgba(212,175,55,.15)}.dark\:hover\:bg-midnight-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(35 47 66/var(--tw-bg-opacity,1))}.dark\:hover\:bg-white\/10:hover:is(.dark *){background-color:hsla(0,0%,100%,.1)}.dark\:hover\:text-parchment-100:hover:is(.dark *){--tw-text-opacity:1;color:rgb(245 239 228/var(--tw-text-opacity,1))}.dark\:hover\:text-parchment-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(232 220 199/var(--tw-text-opacity,1))}.dark\:hover\:text-red-400:hover:is(.dark *){--tw-text-opacity:1;color:rgb(248 113 113/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:h-56{height:14rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2{gap:.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-9{padding:2.25rem}.sm\:px-9{padding-left:2.25rem;padding-right:2.25rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[13px\]{font-size:13px}.sm\:text-\[15px\]{font-size:15px}.sm\:text-\[18px\]{font-size:18px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:leading-\[1\.85\]{line-height:1.85}}@media (min-width:768px){.md\:inline{display:inline}}@media (min-width:1024px){.lg\:inline{display:inline}}</style>
+  <style>
+    #scene-art::before { display: none !important; }
+    .scene-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
   </style>
 </head>
 <body class="bg-parchment-100 text-slate-900 dark:bg-midnight-950 dark:text-parchment-100 min-h-screen flex flex-col font-sans antialiased selection:bg-brass-500/30">
@@ -850,6 +826,21 @@
           </div>
           <p id="opt-custom-audio-status" class="hidden text-[11px] font-mono text-emerald-700 dark:text-emerald-300"></p>
         </div>
+
+        <div class="p-4 rounded-xl bg-brass-500/10 border border-brass-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-slate-900 dark:text-parchment-100">5. Export for GitHub Pages</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Download the complete game as a single <code class="font-mono font-semibold">index.html</code> file ready to upload.</p>
+          </div>
+          <button id="btn-download-html" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-midnight-950 font-mono text-xs font-bold transition active:scale-95 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download index.html</span>
+          </button>
+        </div>
       </div>
 
       <div class="px-6 py-3.5 border-t border-parchment-300 dark:border-midnight-700 bg-parchment-100/70 dark:bg-midnight-950/60 flex justify-end">
@@ -926,15 +917,26 @@
     ];
 
     const VOCABULARY_DB = {
+      had_checked: {
+        term: "had checked",
+        pronunciation: "/hæd tʃekt/",
+        category: "Conditionals & Reported Speech",
+        tag: "Third Conditional · Past regret",
+        tagCz: "Třetí kondicionál · Minulost",
+        translation: "Used for an imaginary past: If + had + past participle, would have + past participle.",
+        translationCz: "Nereálná minulost: If + had + příčestí, would have + příčestí.",
+        note: "Example: 'If the Ministry had checked his clearance, this would never have happened.' The result did not happen because the condition did not happen.",
+        noteCz: "Příklad: 'If the Ministry had checked his clearance, this would never have happened.' Podmínka se nesplnila, a proto se nestal ani výsledek."
+      },
       make_out: {
         term: "make out",
         pronunciation: "/meɪk aʊt/",
         category: "Phrasal Verbs",
         tag: "Phrasal Verb · Perception",
         tagCz: "Frázové sloveso · Vnímání",
-        translation: "To manage to see, hear, or decipher something unclear in mist or darkness (make something out / make it out).",
+        translation: "To see or hear something with difficulty, for example in fog or darkness.",
         translationCz: "rozpoznat, zahlédnout, rozluštit (něco)",
-        note: "In this context, 'make out + object' ('make out the cliffs' / 'make it out') means to perceive something unclear with difficulty. Note: in informal English without an object, 'make out (with someone)' means to kiss passionately.",
+        note: "Example: 'I could hardly make out the cliffs in the fog.' You can also say 'make it out'.",
         noteCz: "V tomto kontextu znamená 'make out + předmět' ('make out the cliffs' / 'make it out') s obtížemi něco zahlédnout či rozluštit. Pozor: v hovorové angličtině bez předmětu znamená 'make out (with someone)' vášnivě se líbat."
       },
       look_into: {
@@ -943,9 +945,9 @@
         category: "Phrasal Verbs",
         tag: "Phrasal Verb · Investigation",
         tagCz: "Frázové sloveso · Vyšetřování",
-        translation: "To investigate, examine, or research a mystery, claim, or problem carefully.",
+        translation: "To check a problem or a mystery carefully and find out the facts.",
         translationCz: "prošetřit, prověřit, prozkoumat",
-        note: "Inseparable transitive phrasal verb: 'look into the theft' (never 'investigate into').",
+        note: "Example: 'We must look into the theft.' Do not say 'investigate into'.",
         noteCz: "Neoddělitelné frázové sloveso: 'look into the theft' (nikdy neříkáme 'investigate into')."
       },
       call_off: {
@@ -954,9 +956,9 @@
         category: "Phrasal Verbs",
         tag: "Phrasal Verb · Cancellation",
         tagCz: "Frázové sloveso · Zrušení",
-        translation: "To cancel a planned event, meeting, or agreement completely.",
+        translation: "To cancel something that was planned, such as a meeting or an agreement.",
         translationCz: "zrušit, odvolat",
-        note: "Contrast 'call off' (cancel permanently) with 'put off' (postpone to a later time).",
+        note: "Compare 'call off' (cancel) with 'put off' (move to a later time).",
         noteCz: "Rozlišujte 'call off' (zrušit úplně) a 'put off' (odložit na později)."
       },
       come_across: {
@@ -965,9 +967,9 @@
         category: "Phrasal Verbs",
         tag: "Phrasal Verb · Discovery",
         tagCz: "Frázové sloveso · Nález",
-        translation: "Found or discovered something unexpectedly by chance (past simple of 'come across').",
+        translation: "Found something by chance (past simple of 'come across').",
         translationCz: "narazil/a na, náhodou objevil/a",
-        note: "Past simple of 'come across'. Inseparable: 'came across a torn ticket' (never 'came a ticket across').",
+        note: "Example: 'I came across a torn ticket.' The verb and the particle stay together.",
         noteCz: "Minulý čas od 'come across'. Je neoddělitelné: 'came across a torn ticket'."
       },
       make_up: {
@@ -976,9 +978,9 @@
         category: "Phrasal Verbs",
         tag: "Phrasal Verb · Fabrication",
         tagCz: "Frázové sloveso · Vymýšlení",
-        translation: "To invent an excuse, falsehood, or fictional story.",
+        translation: "To invent an excuse or a story that is not true.",
         translationCz: "vymyslet si (výmluvu / příběh)",
-        note: "Do not confuse 'make up' (invent a lie) with 'make out' (see or decipher with difficulty).",
+        note: "Do not mix up 'make up' (invent a lie) with 'make out' (see with difficulty).",
         noteCz: "Nezaměňujte 'make up' (vymyslet si lež) s 'make out' (s obtížemi zahlédnout/rozluštit)."
       },
       must_have_left: {
@@ -987,9 +989,9 @@
         category: "Tenses & Past Modals",
         tag: "Past Modal · Certainty",
         tagCz: "Minulý modál · Jistota",
-        translation: "Logical certainty that someone departed in the past, deduced from physical evidence.",
+        translation: "Used when you are almost sure that someone left, because of the evidence.",
         translationCz: "určitě odešel / musel odejít",
-        note: "Structure: 'must have + past participle'. Used when evidence leaves almost no doubt.",
+        note: "Structure: must have + past participle. Use it when the evidence is strong.",
         noteCz: "Struktura: 'must have + příčestí minulé'. Používá se při téměř stoprocentní jistotě podložené důkazy."
       },
       cant_have_escaped: {
@@ -998,9 +1000,9 @@
         category: "Tenses & Past Modals",
         tag: "Past Modal · Impossibility",
         tagCz: "Minulý modál · Nemožnost",
-        translation: "Logical impossibility in the past (it was impossible for them to escape that way).",
+        translation: "Used when something in the past was impossible: they could not have escaped that way.",
         translationCz: "nemohl uniknout / určitě neutekl",
-        note: "Use 'can't have + past participle' (not 'mustn't have') for negative past deduction.",
+        note: "Use can't have + past participle for a negative deduction. Do not say 'mustn't have'.",
         noteCz: "Pro zápornou dedukci o minulosti používejte 'can't have + příčestí minulé' (nikoli 'mustn't have')."
       },
       worked_past: {
@@ -1009,9 +1011,9 @@
         category: "Tenses & Past Modals",
         tag: "Past Simple · Finished State",
         tagCz: "Minulý prostý · Ukončený stav",
-        translation: "Past Simple verb describing a completed period of employment that no longer continues today.",
+        translation: "The Past Simple shows a job that is finished and does not continue now.",
         translationCz: "pracoval (už tam nepracuje)",
-        note: "Saying 'He worked there for ten years' means his job is finished—exposing Weber's slip!",
+        note: "'He worked there for ten years' means he does not work there now. This was Weber's mistake!",
         noteCz: "Věta 'He worked there for ten years' znamená, že tam už nepracuje—to prozradilo Weberovu lež!"
       },
       has_worked: {
@@ -1020,9 +1022,9 @@
         category: "Tenses & Past Modals",
         tag: "Present Perfect · Unfinished State",
         tagCz: "Předpřítomný čas · Trvající stav",
-        translation: "Present Perfect verb describing an action or job that started in the past and still continues now.",
+        translation: "The Present Perfect shows a job that started in the past and continues now.",
         translationCz: "pracuje (stále tam pracuje)",
-        note: "Contrast 'has worked' (still employed) with 'worked' (no longer employed).",
+        note: "Compare 'has worked' (still works there) with 'worked' (does not work there now).",
         noteCz: "Porovnejte 'has worked' (stále tam pracuje) a 'worked' (už tam nepracuje)."
       },
       reported_backshift: {
@@ -1031,9 +1033,9 @@
         category: "Conditionals & Reported Speech",
         tag: "Reported Speech · Past Perfect",
         tagCz: "Nepřímá řeč · Předminulý čas",
-        translation: "Reported speech with tense backshift: Past Simple ('I boarded') shifts to Past Perfect ('had boarded').",
+        translation: "In reported speech the Past Simple ('I boarded') changes to the Past Perfect ('had boarded').",
         translationCz: "tvrdil, že nastoupil",
-        note: "Direct: 'I boarded at Ústí.' → Reported: 'He claimed he had boarded at Ústí.'",
+        note: "Direct: 'I boarded at Ústí.' Reported: 'He said he had boarded at Ústí.'",
         noteCz: "Přímá řeč: 'I boarded at Ústí.' → Nepřímá řeč: 'He claimed he had boarded at Ústí.'"
       },
       reported_alibi: {
@@ -1042,9 +1044,9 @@
         category: "Conditionals & Reported Speech",
         tag: "Reported Speech · Past Continuous",
         tagCz: "Nepřímá řeč · Minulý průběhový",
-        translation: "Reported speech with tense backshift: Present Continuous ('I am waiting') shifts to Past Continuous ('was waiting').",
+        translation: "In reported speech the Present Continuous ('I am waiting') changes to the Past Continuous ('was waiting').",
         translationCz: "řekl, že čeká",
-        note: "Direct: 'I am waiting for the local train.' → Reported: 'He said he was waiting...'",
+        note: "Direct: 'I am waiting for the local train.' Reported: 'He said he was waiting for the local train.'",
         noteCz: "Přímá řeč: 'I am waiting for the local train.' → Nepřímá řeč: 'He said he was waiting...'"
       },
       ratifies_first_cond: {
@@ -1053,9 +1055,9 @@
         category: "Conditionals & Reported Speech",
         tag: "First Conditional · If-Clause",
         tagCz: "První kondicionál · Podmínková věta",
-        translation: "First Conditional 'if'-clause using Present Simple ('ratifies') for a real, binding future condition.",
+        translation: "The if-clause of the First Conditional uses the Present Simple ('ratifies') for a real future condition.",
         translationCz: "Jestliže Rada ratifikuje / schválí",
-        note: "Never put 'will' inside the 'if'-clause; use 'If + Present Simple' ('ratifies').",
+        note: "Do not use 'will' in the if-clause. Say 'If the Council ratifies', not 'If the Council will ratify'.",
         noteCz: "Do vedlejší věty s 'if' nepatří 'will'; použijte 'If + přítomný prostý čas' ('ratifies')."
       },
       will_remain_future: {
@@ -1064,9 +1066,9 @@
         category: "Conditionals & Reported Speech",
         tag: "First Conditional · Main Clause",
         tagCz: "První kondicionál · Hlavní věta",
-        translation: "Future Simple main clause expressing a definite, legally binding result (unlike hypothetical 'would remain').",
+        translation: "The result clause with 'will' shows a real, binding promise, not an imaginary 'would remain'.",
         translationCz: "zůstane",
-        note: "First Conditional ('will remain') = binding commitment; Second Conditional ('would remain') = imaginary wish.",
+        note: "First Conditional ('will remain') = real promise. Second Conditional ('would remain') = imaginary situation.",
         noteCz: "První kondicionál ('will remain') = závazný slib; druhý kondicionál ('would remain') = pouhá hypotéza."
       },
       the_elbe: {
@@ -1075,9 +1077,9 @@
         category: "Articles, Prepositions & Quantifiers",
         tag: "Definite Article · Rivers",
         tagCz: "Určitý člen · Řeky",
-        translation: "River name with the mandatory English definite article 'the' (always used before rivers, seas, and canals).",
+        translation: "River names take 'the' in English (the Elbe, the Thames, the Danube).",
         translationCz: "Labe (řeka Labe)",
-        note: "Always write 'the Elbe' or 'the Elbe River' (never bare 'Elbe River' without 'the').",
+        note: "Write 'the Elbe' or 'the Elbe River', never 'Elbe River' alone.",
         noteCz: "Vždy pište 'the Elbe' nebo 'the Elbe River' (nikdy bez určitého členu 'the')."
       },
       at_usti: {
@@ -1086,9 +1088,9 @@
         category: "Articles, Prepositions & Quantifiers",
         tag: "Preposition of Place · Stations",
         tagCz: "Předložka místa · Stanice",
-        translation: "Prepositional phrase using 'at' for a specific station, lock, or stop along a railway journey.",
+        translation: "Use 'at' for a station or a stop on a journey.",
         translationCz: "v Ústí nad Labem (na stanici / u zdymadel)",
-        note: "Use 'in' for living inside a city, but 'at' for a railway stop or specific point on a route ('boarded at Ústí').",
+        note: "Use 'in' for a city (live in Prague) but 'at' for a stop on a route ('boarded at Ústí').",
         noteCz: "'In' označuje pobyt uvnitř města, ale 'at' označuje zastávku či konkrétní bod na trase ('boarded at Ústí')."
       },
       little_evidence: {
@@ -1097,9 +1099,9 @@
         category: "Articles, Prepositions & Quantifiers",
         tag: "Uncountable Noun · Negative Quantifier",
         tagCz: "Nepočitatelné podstatné jméno · Záporný význam",
-        translation: "Negative quantifier + uncountable noun meaning 'almost no evidence' ('evidence' never takes plural '-s').",
+        translation: "'Little' with an uncountable noun means 'almost none' (a negative idea).",
         translationCz: "málo důkazů / téměř žádné důkazy",
-        note: "Without 'a', 'little + uncountable noun' has a negative sense ('not enough / almost none'). Never write 'evidences'.",
+        note: "'Evidence' is uncountable, so it has no plural. Never write 'evidences'.",
         noteCz: "Bez členu 'a' má 'little + nepočitatelné podstatné jméno' záporný význam ('málo / téměř nic'). Nikdy nepíšeme 'evidences'."
       },
       a_little_evidence: {
@@ -1108,9 +1110,9 @@
         category: "Articles, Prepositions & Quantifiers",
         tag: "Uncountable Noun · Positive Quantifier",
         tagCz: "Nepočitatelné podstatné jméno · Kladný význam",
-        translation: "Positive quantifier + uncountable noun meaning 'some evidence' (a small but real amount of proof).",
+        translation: "'A little' with an uncountable noun means 'some' (a positive idea).",
         translationCz: "trochu důkazů / nějaké důkazy",
-        note: "Adding 'a' shifts the meaning from negative ('little' = almost none) to positive ('a little' = some).",
+        note: "Adding 'a' changes the meaning: 'little' = almost none, 'a little' = some.",
         noteCz: "Přidání 'a' mění význam ze záporného ('little' = skoro nic) na kladný ('a little' = trochu, něco)."
       },
       for_decades: {
@@ -1119,9 +1121,9 @@
         category: "Articles, Prepositions & Quantifiers",
         tag: "Preposition of Time · Duration",
         tagCz: "Předložka času · Doba trvání",
-        translation: "Preposition 'for' + time span expressing how long an action or state lasts (never 'since decades').",
+        translation: "Use 'for' with a length of time (for decades, for ten years).",
         translationCz: "po celá desetiletí",
-        note: "Use 'for' + duration ('for decades'); use 'since' only + starting point ('since 1928').",
+        note: "Use 'for' + duration ('for decades') and 'since' + starting point ('since 1928'). Never say 'since decades'.",
         noteCz: "'For' + délka trvání ('for decades'); 'since' se pojí pouze s počátečním bodem ('since 1928')."
       },
       question_tag_didnt: {
@@ -1130,9 +1132,9 @@
         category: "Question Tags & Inversion",
         tag: "Question Tag · Negative Polarity",
         tagCz: "Tázací dovětek · Záporná polarita",
-        translation: "Negative Past Simple question tag attached to a positive statement ('You boarded..., didn't you?').",
+        translation: "A negative tag after a positive Past Simple statement: 'You boarded at Ústí, didn't you?'",
         translationCz: "že ano? / že jo? (nastoupil jsi, že?)",
-        note: "Match the tense auxiliary ('boarded' → 'did') and flip polarity (+ → −).",
+        note: "Use the same auxiliary as the verb (boarded → did) and change positive to negative.",
         noteCz: "Zopakujte pomocné sloveso daného času ('boarded' → 'did') a obraťte polaritu (+ → −)."
       },
       question_tag_did_they: {
@@ -1141,9 +1143,9 @@
         category: "Question Tags & Inversion",
         tag: "Question Tag · Negative Subject",
         tagCz: "Tázací dovětek · Záporný podmět",
-        translation: "Positive plural question tag used after negative indefinite subjects like 'nobody' or 'no one'.",
+        translation: "A positive tag after a negative statement with 'nobody' or 'no one'.",
         translationCz: "že ne? (nikdo tě nepověřil, že ne?)",
-        note: "'Nobody authorized you, did they?' — 'nobody' makes the clause negative, so the tag must be positive.",
+        note: "'Nobody saw him, did they?' 'Nobody' makes the sentence negative, so the tag is positive.",
         noteCz: "'Nobody authorized you, did they?' — 'nobody' činí větu zápornou, proto musí být dovětek kladný."
       },
       third_conditional: {
@@ -1178,7 +1180,7 @@
         nameCz: "Vystydlý šálek kávy z Ústí",
         location: "Compartment 4",
         locationCz: "Kupé č. 4",
-        detail: "Porcelain cup poured at 23:18 near Střekov Castle—now ice-cold, proving the intruder acted shortly after departure while the window remained bolted inside.",
+        detail: "A coffee cup poured at 23:18 near Střekov Castle. It is now ice-cold, so the thief acted soon after the train left while the window stayed locked.",
         detailCz: "Porcelánový šálek nalitý ve 23:18 u hradu Střekov—nyní zcela studený, což dokazuje, že pachatel jednal brzy po odjezdu a okno zůstalo zevnitř zajištěné."
       },
       usti_ticket: {
@@ -1188,8 +1190,8 @@
         nameCz: "Natržená nástupištní jízdenka z Ústí",
         location: "Compartment 4 Doorway",
         locationCz: "Dveře kupé č. 4",
-        detail: "Stamped 'Ústí nad Labem hl. n. · 23:12', proving the courier boarded at the main station just three minutes before departure.",
-        detailCz: "Oraženo 'Ústí nad Labem hl. n. · 23:12', což dokazuje, že kurýr nastoupil na hlavním nádraží pouhé tři minuty před odjezdem."
+        detail: "Stamped 'Ústí nad Labem hl. n. · 23:12'. It shows the courier boarded at the main station three minutes before the train left.",
+        detailCz: "Orazítkováno 'Ústí nad Labem hl. n. · 23:12', což dokazuje, že kurýr nastoupil na hlavním nádraží pouhé tři minuty před odjezdem."
       },
       dresden_ledger: {
         id: "dresden_ledger",
@@ -1198,7 +1200,7 @@
         nameCz: "Účetní kniha bagrování Labe",
         location: "Mitropa Dining Car",
         locationCz: "Jídelní vůz Mitropa",
-        detail: "Hidden shipping ledger linking Envoy Weber to private barge tolls along the Elbe River if Article IX is suspended.",
+        detail: "A hidden ledger linking Envoy Weber to private river tolls on the Elbe, which he keeps only if Article IX is stopped.",
         detailCz: "Skrytá přepravní kniha spojující vyslance Webera se soukromými poplatky na Labi v případě pozastavení článku IX."
       },
       stationmaster_log: {
@@ -1208,8 +1210,8 @@
         nameCz: "Staniční deník Dolní Žleb",
         location: "Dolní Žleb Platform",
         locationCz: "Nástupiště Dolní Žleb",
-        detail: "Confirms the last train to Děčín left at 22:45, exposing the suspect's alibi and proving he slipped back into the rear lounge.",
-        detailCz: "Potvrzuje, že poslední vlak do Děčína odjel ve 22:45, čímž vyvrací podezřelého alibi a dokazuje, že se vrátil do zadního salonku."
+        detail: "Shows that the last train to Děčín left at 22:45, so the suspect's alibi is false. It also proves he went back into the rear lounge.",
+        detailCz: "Potvrzuje, že poslední vlak do Děčína odjel ve 22:45, čímž vyvrací alibi podezřelého a dokazuje, že se vrátil do zadního salonku."
       },
       syndicate_cipher: {
         id: "syndicate_cipher",
@@ -1218,17 +1220,17 @@
         nameCz: "Šifrovaný telegrafní pásek syndikátu",
         location: "Sealed Mail Car Archive",
         locationCz: "Zapečetěný archiv poštovního vozu",
-        detail: "Decoded telegram proving the Hamburg–Elbe shipping syndicate funded Weber's courier to sabotage Article IX.",
+        detail: "A decoded telegram. It proves a shipping gang in Hamburg paid Weber's courier to ruin Article IX.",
         detailCz: "Rozluštěný telegram dokazující, že hambursko-labský rejdařský syndikát financoval Weberova kurýra k sabotáži článku IX."
       },
       crimson_blotter: {
         id: "crimson_blotter",
         icon: "🖋️",
         name: "Crimson Ink Blotter Pad",
-        nameCz: "Savý papír s karmínovým inkoustem",
+        nameCz: "Pijavý papír s karmínovým inkoustem",
         location: "Rear Observation Lounge",
         locationCz: "Zadní vyhlídkový salonek",
-        detail: "Mirror-image ink impression showing the altered text of Article IX sent to the Dolní Žleb signal box.",
+        detail: "Blotting paper with a mirror-image print of the changed Article IX that was sent to the Dolní Žleb signal box.",
         detailCz: "Zrcadlový obtisk inkoustu odhalující pozměněný text článku IX odeslaný na stavědlo v Dolním Žlebu."
       }
     };
@@ -1238,63 +1240,63 @@
         key: "Modals of Deduction (must have / can't have)",
         titleCz: "Minulé modály dedukce (must have / can't have)",
         formula: "must have + V3 (certainty) | can't have + V3 (impossibility)",
-        desc: "Use 'must have left' when physical evidence makes a past event almost certain, and 'can't have escaped' when it was logically impossible.",
+        desc: "Use 'must have left' when the evidence makes it almost sure, and 'can't have escaped' when it was impossible.",
         descCz: "Použijte 'must have left' při logické jistotě podložené důkazy a 'can't have escaped', pokud byl daný děj v minulosti nemožný."
       },
       {
         key: "Phrasal Verbs (call off / make out / make up / come across)",
         titleCz: "Frázová slovesa (call off / make out / make up / come across)",
         formula: "call off (cancel) · make (it) out (perceive) · make up (invent) · come across (find)",
-        desc: "Particles completely change verb meaning: 'make (it) out' = see/decipher with difficulty, whereas 'make up' = invent a false story.",
+        desc: "The particle changes the meaning: 'make (it) out' = see with difficulty, 'make up' = invent a false story.",
         descCz: "Částice zásadně mění význam slovesa: 'make (it) out' = s obtížemi zahlédnout, zatímco 'make up' = vymyslet si lež."
       },
       {
         key: "Present Perfect vs. Past Simple (Active vs. Finished)",
         titleCz: "Předpřítomný vs. minulý prostý čas (trvající vs. ukončený)",
         formula: "has worked (still employed) vs. worked (finished past)",
-        desc: "Present Perfect ('has worked for ten years') connects a past start to the present; Past Simple ('worked') signals the job has ended.",
+        desc: "Present Perfect ('has worked for ten years') links the past to now. Past Simple ('worked') shows the job has finished.",
         descCz: "Předpřítomný čas ('has worked for ten years') propojuje minulost s přítomností; minulý prostý ('worked') znamená, že práce již skončila."
       },
       {
         key: "Articles & Geographical Prepositions (the Elbe / at Ústí)",
         titleCz: "Členy a zeměpisné předložky (the Elbe / at Ústí)",
         formula: "the + River Name | at + Specific Station / Stop",
-        desc: "Rivers always take the definite article ('the Elbe River'), while specific stops along a rail route take 'at' ('at Ústí nad Labem').",
+        desc: "Rivers take 'the' ('the Elbe River'). A stop on a rail route takes 'at' ('at Ústí nad Labem').",
         descCz: "Názvy řek mají vždy určitý člen ('the Elbe River'), zatímco konkrétní zastávky na trase se pojí s předložkou 'at' ('at Ústí nad Labem')."
       },
       {
         key: "Reported Speech (Past Perfect & Past Continuous Backshift)",
         titleCz: "Nepřímá řeč (posun časů do předminulého a minulého průběhového)",
         formula: "boarded → had boarded | am waiting → was waiting",
-        desc: "After a past reporting verb ('told me' / 'claimed'), Past Simple shifts back to Past Perfect and Present Continuous to Past Continuous.",
+        desc: "After a past reporting verb ('told me', 'said'), Past Simple becomes Past Perfect and Present Continuous becomes Past Continuous.",
         descCz: "Po minulém uvozovacím slovese ('told me' / 'claimed') se minulý prostý čas posouvá do předminulého a přítomný průběhový do minulého průběhového."
       },
       {
-        key: "Inverted Third Conditional & Negative Inversion",
-        titleCz: "Inverze ve třetím kondicionálu a záporná inverze",
-        formula: "Had + S + V3, S + would have + V3 | Not only + did + S + V",
-        desc: "Formal English omits 'if' by inverting 'Had + subject + past participle', and uses question word order after 'Not only'.",
-        descCz: "Formální angličtina vynechává 'if' inverzí 'Had + podmět + příčestí minulé' a po úvodním 'Not only' používá tázací slovosled."
+        key: "Third Conditional (If + had + V3, would have + V3)",
+        titleCz: "Třetí kondicionál (If + had + V3, would have + V3)",
+        formula: "If + had + V3, would have + V3",
+        desc: "Use the Third Conditional for an imaginary past: 'If the Ministry had checked his papers, he would never have boarded.'",
+        descCz: "Třetí kondicionál vyjadřuje nereálnou minulost: 'If the Ministry had checked his papers, he would never have boarded.'"
       },
       {
         key: "Uncountable Nouns & Quantifiers (evidence / little vs. a little)",
         titleCz: "Nepočitatelná podstatná jména a kvantifikátory (little vs. a little)",
         formula: "evidence (no -s) | little (almost none) vs. a little (some)",
-        desc: "'Evidence' is strictly uncountable (never 'evidences'). 'Little evidence' means almost none; 'a little evidence' means some valid proof.",
+        desc: "'Evidence' is uncountable (never 'evidences'). 'Little evidence' means almost none. 'A little evidence' means some.",
         descCz: "'Evidence' je nepočitatelné (nikdy 'evidences'). 'Little evidence' znamená téměř nic; 'a little evidence' znamená určitý dostatek důkazů."
       },
       {
         key: "Question Tags (Polarity & Indefinite Pronouns)",
         titleCz: "Tázací dovětky (polarita a neurčitá zájmena)",
         formula: "You boarded..., didn't you? | Nobody authorized..., did they?",
-        desc: "Positive clauses take negative tags ('didn't you?'), whereas negative subjects like 'nobody' require positive plural tags ('did they?').",
+        desc: "A positive statement takes a negative tag ('didn't you?'). A negative subject like 'nobody' takes a positive tag ('did they?').",
         descCz: "Kladné věty mají záporný dovětek ('didn't you?'), zatímco záporné podměty jako 'nobody' vyžadují kladný dovětek s 'they' ('did they?')."
       },
       {
         key: "First vs. Second Conditional & Duration ('for' vs. 'since')",
         titleCz: "První vs. druhý kondicionál a doba trvání ('for' vs. 'since')",
         formula: "If + Present Simple, will + V | for + duration (for decades)",
-        desc: "Use First Conditional ('If the Council ratifies... will remain') for real binding commitments, and 'for' (not 'since') with a time span.",
+        desc: "Use the First Conditional ('If the Council ratifies... will remain') for real promises, and 'for' (not 'since') with a length of time.",
         descCz: "První kondicionál ('If the Council ratifies... will remain') vyjadřuje reálný závazek a předložka 'for' (nikoli 'since') označuje délku trvání."
       }
     ];
@@ -1910,31 +1912,31 @@
     const STORY_NODES = {
       start: {
         id: "start",
-        chapter: "Prologue · 23:25 · Ústí nad Labem",
+        chapter: "Prologue · 23:25 · Elbe Canyon",
         title: "Halt Beneath Střekov Castle",
         concept: "Phrasal Verbs in Context",
         summary: "The midnight Bohemia Express halts in the Elbe canyon after the signed treaty protocol vanishes from Compartment 4.",
         art: "strekov_train",
         graphPos: { x: 55, y: 225 },
         paragraphs: [
-          "Iron brakes shriek along the curves of {{the_elbe}} River as the midnight <em>Bohemia Express</em> slows past the illuminated basalt crags of <strong>Střekov Castle</strong> and the Masaryk Locks {{at_usti}}. Minutes later, deep inside the misty sandstone gorge near <strong>Dolní Žleb</strong>, the train grinds to an unscheduled halt.",
-          "Through the frosted corridor window, you can barely {{make_out}} the towering sandstone cliffs rising out of the river mist just kilometers from the Saxon border. You are Alex, junior diplomatic attaché for the Czech regional delegation traveling from Ústí nad Labem to Dresden.",
-          "Suddenly, Ambassador Helena Horáková bursts from Compartment 4 holding an empty leather portfolio. The signed final protocol of the <em>Elbe–Krušné hory Clean Energy & Navigation Accord</em> has vanished! \"If we don't {{look_into}} this immediately,\" she whispers, \"tomorrow's Dresden summit will have to {{call_off}} the entire treaty!\""
+          "The brakes squeal along the {{the_elbe}} River as the midnight <em>Bohemia Express</em> slows down past <strong>Střekov Castle</strong> and the locks {{at_usti}}. A few minutes later, in a narrow valley near <strong>Dolní Žleb</strong>, the train stops suddenly.",
+          "Through the foggy corridor window, you can hardly {{make_out}} the tall cliffs by the river, only a few kilometers from the German border. You are Alex, a junior diplomat from the Czech delegation, traveling from Ústí nad Labem to Dresden.",
+          "Suddenly, Ambassador Helena Horáková runs out of Compartment 4 with an empty leather case. The signed treaty has disappeared! \"If we don't {{look_into}} this at once,\" she whispers, \"tomorrow's summit in Dresden will have to {{call_off}} the whole treaty!\""
         ],
-        prompt: "Where do you begin your investigation aboard the snow-misted train?",
+        prompt: "Where do you start your investigation on the train?",
         choices: [
           {
-            text: "Examine Compartment 4 with Chief Archivist Dr. Klára Nováková.",
+            text: "Search Compartment 4 with the archivist, Dr. Klára Nováková.",
             target: "inspect_compartment",
             trustDelta: 5
           },
           {
-            text: "Walk to the Art Deco dining car to question Saxon envoy Lukas Weber.",
+            text: "Go to the dining car and question the Saxon envoy, Lukas Weber.",
             target: "dining_car_intro",
             trustDelta: 0
           },
           {
-            text: "Step onto the foggy Dolní Žleb platform to question the night stationmaster.",
+            text: "Step onto the foggy platform at Dolní Žleb and question the stationmaster.",
             target: "platform_search",
             trustDelta: 0
           }
@@ -1951,18 +1953,18 @@
         graphPos: { x: 175, y: 95 },
         grantClue: "cold_espresso",
         paragraphs: [
-          "Inside Compartment 4, heavy velvet curtains frame a window whose brass latch is bolted tightly from the inside. On the walnut table rests an unlocked diplomatic case beside a white porcelain cup from the Ústí nad Labem station café.",
-          "Chief Archivist Dr. Klára Nováková—who boarded with the treaty {{at_usti}}—touches the porcelain rim with a trembling hand. \"I poured this coffee steaming hot just as we passed the Střekov locks thirty-five minutes ago,\" she says. \"Now it's ice-cold—yet the window latch was locked from the inside the entire time.\"",
-          "Use the <strong>Forensic Deduction Matrix</strong> below to reconstruct how and when the thief acted."
+          "Inside Compartment 4, the window is closed, and the metal latch is locked from the inside. On the table there is an open case and a white coffee cup from the café at Ústí station.",
+          "The archivist, Dr. Klára Nováková, who boarded with the treaty {{at_usti}}, touches the cup with a shaking hand. \"I poured this coffee when it was hot, just as we passed the Střekov locks sixteen minutes ago,\" she says. \"Now it is ice-cold, but the window was locked from the inside the whole time.\"",
+          "Use the <strong>Forensic Deduction Matrix</strong> below to work out how and when the thief acted."
         ],
         puzzle: {
           title: "Forensic Deduction Matrix",
-          instruction: "Choose the exact Past Modals of Deduction to complete Ambassador Horáková's official log:",
+          instruction: "Type the correct modal verbs to complete Ambassador Horáková's official report:",
           prefix: "\"Given the ice-cold coffee, the thief ",
           slots: [
             {
               id: "modal_1",
-              options: ["can't have left", "must have left"],
+              options: ["can't have left", "must have left", "must left"], typed: true, hint: "must / can't + have + leave", accept: ["must have left"],
               correct: "must have left"
             },
             {
@@ -1973,23 +1975,23 @@
             },
             {
               id: "modal_2",
-              options: ["must have escaped", "can't have escaped"],
+              options: ["must have escaped", "can't have escaped", "can't escaped"], typed: true, hint: "must / can't + have + escape", accept: ["can't have escaped","cannot have escaped","couldn't have escaped"],
               correct: "can't have escaped"
             }
           ],
           suffix: " through the compartment window.\"",
-          perfectHint: "Spot-on! 'must have left' (strong certainty from evidence) + 'can't have escaped' (logical impossibility).",
-          defaultHint: "Tip: Use 'must have + past participle' when evidence makes something almost certain, and 'can't have + past participle' when it was impossible."
+          perfectHint: "Perfect! 'must have left' (strong certainty from the evidence) + 'can't have escaped' (impossible).",
+          defaultHint: "Tip: Use 'must have + past participle' when the evidence makes something almost sure, and 'can't have + past participle' when it was impossible."
         },
-        prompt: "Submit your forensic deduction to Ambassador Horáková:",
+        prompt: "Send your conclusion to Ambassador Horáková:",
         choices: [
           {
-            text: "Log the reconstructed timeline into the case file.",
+            text: "Write the timeline in the case file.",
             evaluatePuzzle: true,
             puzzlePoints: 260,
             masteryKey: "Modals of Deduction (must have / can't have)",
-            debriefPass: "You matched 'must have left' (logical certainty from the cold coffee) with 'can't have escaped' (impossibility due to the bolted latch).",
-            debriefFail: "In English deduction, use 'must have + past participle' for strong certainty and 'can't have + past participle' for impossibility.",
+            debriefPass: "'must have left' (the cold coffee makes it almost sure) and 'can't have escaped' (the window was locked, so it was impossible).",
+            debriefFail: "Use 'must have + past participle' for strong certainty and 'can't have + past participle' for something impossible.",
             successTarget: "clue_coffee_mastered",
             failTarget: "clue_coffee_missed"
           }
@@ -2006,19 +2008,19 @@
         graphPos: { x: 305, y: 55 },
         grantClue: "usti_ticket",
         paragraphs: [
-          "Ambassador Horáková nods approvingly. \"Exact logic. Whoever stole the blue folder slipped out into the corridor before we even entered the Děčín canyon.\"",
-          "Relieved that you believe her, Dr. Nováková lowers her voice: \"When I stepped out to fetch mineral water, the corridor lights flickered as we passed Porta Bohemica. I couldn't {{make_out}} his face clearly—only a courier clutching the blue folder—and by the doorway I {{come_across}} this torn Ústí platform ticket. Please don't think I'm trying to {{make_up}} an excuse!\""
+          "Ambassador Horáková nods. \"Good thinking. The thief left the compartment and went into the corridor before we even reached the Děčín canyon.\"",
+          "Dr. Nováková is happy that you believe her, and she speaks more quietly: \"When I went to get some water, the corridor lights flickered as we left the Ústí yards. I couldn't {{make_out}} his face. I only saw a courier with the blue folder. Then by the door I {{come_across}} this torn Ústí platform ticket. Please don't think I'm trying to {{make_up}} an excuse!\""
         ],
-        prompt: "How do you respond to Dr. Nováková?",
+        prompt: "How do you answer Dr. Nováková?",
         choices: [
           {
-            text: "\"I know you wouldn't make up a story, Doctor. Even if you couldn't make it out clearly, the ticket you came across proves they boarded in Ústí!\"",
+            text: "\"I know you wouldn't make up a story, Doctor. You couldn't make out his face, but the ticket you came across shows he boarded in Ústí!\"",
             target: "archivist_ally",
             trustDelta: 15,
             checkSuccess: true,
             masteryKey: "Phrasal Verbs (call off / make out / make up / come across)",
-            debriefPass: "You correctly separated 'make up' (invent a lie), 'make it out' (see clearly in poor light), and 'come across' (find unexpectedly).",
-            debriefFail: "Watch the particles: 'make up' means invent a false story, whereas 'make out' ('make it out') means decipher or see with difficulty."
+            debriefPass: "You used 'make up' (invent a lie), 'make out' (see with difficulty) and 'come across' (find by chance) correctly.",
+            debriefFail: "'Make out' means to see something with difficulty. To say 'invent an excuse', use 'make up'."
           },
           {
             text: "\"Why would you make out an excuse like that? Let's call off checking that ticket.\"",
@@ -2040,22 +2042,22 @@
         graphPos: { x: 305, y: 145 },
         grantClue: "usti_ticket",
         paragraphs: [
-          "Dr. Nováková shakes her head gently. \"No, Alex—if the window was bolted from the inside, they <em>can't have escaped</em> that way, and the cold coffee means they <em>must have left</em> back near Střekov.\"",
-          "Anxious to clear her name, she adds: \"The corridor lights dimmed in the tunnel, so I couldn't {{make_out}} the figure in the dark, though I {{come_across}} a dropped Ústí platform ticket by the door. I swear I wouldn't {{make_up}} a story like this!\""
+          "Dr. Nováková shakes her head. \"No, Alex. If the window was locked from the inside, they <em>can't have escaped</em> that way. And the cold coffee means they <em>must have left</em> near Střekov.\"",
+          "She wants to clear her name, so she adds: \"The corridor lights went out in the tunnel, so I couldn't {{make_out}} the person in the dark. But I {{come_across}} a ticket from Ústí platform near the door. I swear I wouldn't {{make_up}} a story like this!\""
         ],
-        prompt: "How do you reply to recover her trust?",
+        prompt: "How do you win back her trust?",
         choices: [
           {
-            text: "\"Of course you wouldn't make up an excuse, Doctor. Even without being able to make it out in the dark, that ticket you came across is vital evidence.\"",
+            text: "\"Of course you wouldn't make up an excuse, Doctor. You couldn't make out his face in the dark, but the ticket you came across is important evidence.\"",
             target: "archivist_ally",
             trustDelta: 10,
             checkSuccess: true,
             masteryKey: "Phrasal Verbs (call off / make out / make up / come across)",
-            debriefPass: "Well recovered! You used 'make up' (invent), 'make it out' (perceive), and 'came across' (found by chance) accurately.",
-            debriefFail: "'Make out' ('make it out') means to see or decipher, not to invent a story ('make up')."
+            debriefPass: "Well done! You used 'make up', 'make out' and 'came across' correctly.",
+            debriefFail: "'Make out' means to see with difficulty, not to invent a story. For that, use 'make up'."
           },
           {
-            text: "\"Stop trying to make out excuses—I'll look into this without your help.\"",
+            text: "\"Stop trying to make out excuses. I'll look into this without your help.\"",
             target: "archivist_wary",
             trustDelta: -15,
             checkSuccess: false,
@@ -2073,22 +2075,22 @@
         art: "compartment",
         graphPos: { x: 430, y: 55 },
         paragraphs: [
-          "Grateful for your precision and courtesy, Dr. Nováková hands you a brass service key stamped with the Czechoslovak State Railways crest. \"That key unlocks the sealed Mail Car Archive between Carriages 2 and 3,\" she whispers. \"Check the dining car, the platform, or inspect the Mail Car Archive if you want to uncover who hired the courier!\""
+          "Dr. Nováková is thankful for your careful work and kind words. She gives you a brass key with the railway crest on it. \"This key opens the locked Mail Car Archive between Carriages 2 and 3,\" she whispers. \"Check the dining car or the platform, or look in the Mail Car if you want to find out who hired the courier!\""
         ],
-        prompt: "Where will you follow the Ústí ticket lead next?",
+        prompt: "Where will you follow the Ústí ticket next?",
         choices: [
           {
-            text: "Question Saxon envoy Lukas Weber in the dining car.",
+            text: "Question the Saxon envoy, Lukas Weber, in the dining car.",
             target: "dining_car_intro",
             trustDelta: 5
           },
           {
-            text: "Step out onto the misty Dolní Žleb platform to question the stationmaster.",
+            text: "Go out onto the foggy Dolní Žleb platform and question the stationmaster.",
             target: "platform_search",
             trustDelta: 5
           },
           {
-            text: "[Bonus Branch] Unlock the sealed Mail Car Archive using Dr. Nováková's brass key.",
+            text: "[Bonus] Open the locked Mail Car Archive with Dr. Nováková's key.",
             target: "mail_car_archive",
             trustDelta: 10
           }
@@ -2104,17 +2106,17 @@
         art: "compartment",
         graphPos: { x: 430, y: 145 },
         paragraphs: [
-          "Dr. Nováková stiffens. \"<em>Make up</em> means to invent a falsehood, Alex—and I am telling the truth.\" She closes the compartment door firmly, withholding her service key to the Mail Car Archive."
+          "Dr. Nováková looks cold. \"<em>Make up</em> means to invent something false, Alex, and I am telling the truth.\" She closes the door firmly and keeps her key to the Mail Car Archive."
         ],
-        prompt: "Choose your next investigative lead:",
+        prompt: "Choose your next lead:",
         choices: [
           {
-            text: "Head to the dining car to question Lukas Weber.",
+            text: "Go to the dining car and question Lukas Weber.",
             target: "dining_car_intro",
             trustDelta: 0
           },
           {
-            text: "Check the Dolní Žleb platform outside.",
+            text: "Check the platform at Dolní Žleb.",
             target: "platform_search",
             trustDelta: 0
           }
@@ -2130,23 +2132,23 @@
         art: "dining_car",
         graphPos: { x: 225, y: 245 },
         paragraphs: [
-          "Warm brass lamps glow inside the quiet dining car as river fog presses against the windows. Saxon envoy Lukas Weber sits at a booth reviewing shipping notes beside a half-folded invoice.",
-          "When you ask about the missing blue folder, Weber smiles calmly: \"I've been sitting right here since we departed Ústí nad Labem. Only a young courier walked past twenty minutes ago carrying a blue folder. Don't worry—he's completely reliable. He {{worked_past}} as a senior clerk at our Dresden Ministry for ten years.\"",
-          "Hold on! Notice Weber used the <strong>Past Simple</strong> (<em>worked</em>) instead of the <strong>Present Perfect</strong> (<em>{{has_worked}}</em>)."
+          "Warm lamps shine in the quiet dining car, and fog presses against the windows. The Saxon envoy, Lukas Weber, sits in a booth reading shipping papers next to an old invoice.",
+          "You ask about the missing blue folder, and Weber smiles calmly: \"I have been sitting here since we left Ústí nad Labem. Only a young courier walked past twenty minutes ago with a blue folder. Don't worry, he is completely reliable. He {{worked_past}} as a senior clerk at our Ministry in Dresden for ten years.\"",
+          "Something about the way Weber described the courier's job bothers you. What does his choice of tense tell you?"
         ],
-        prompt: "What does Weber's use of Past Simple ('He worked there for ten years') accidentally reveal?",
+        prompt: "What does Weber's Past Simple ('He worked there for ten years') show by accident?",
         choices: [
           {
-            text: "Challenge him: Past Simple describes a finished state—meaning the courier NO LONGER works at the Ministry and is an imposter!",
+            text: "\"You said he worked at your Ministry for ten years. So he doesn't work there any more. Who is he really?\"",
             target: "dining_ledger_puzzle",
             trustDelta: 15,
             checkSuccess: true,
             masteryKey: "Present Perfect vs. Past Simple (Active vs. Finished)",
-            debriefPass: "Sharp ear! 'He worked there for ten years' (Past Simple) marks a finished period—if he still worked there, Weber would have said 'has worked.'",
-            debriefFail: "Past Simple ('worked') describes a finished state in the past, whereas Present Perfect ('has worked') shows an ongoing job."
+            debriefPass: "Good ear! 'He worked there for ten years' is Past Simple, so the job is finished. If he still worked there, Weber would say 'has worked'.",
+            debriefFail: "Past Simple ('worked') shows a finished job. A job that continues needs Present Perfect ('has worked')."
           },
           {
-            text: "Accept his explanation: 'worked' means the courier still works at the Ministry today.",
+            text: "\"You said he worked at your Ministry for ten years. So he still works there today. Then he is no concern of ours.\"",
             target: "dvorak_evades",
             trustDelta: -10,
             checkSuccess: false,
@@ -2165,17 +2167,17 @@
         graphPos: { x: 350, y: 215 },
         grantClue: "dresden_ledger",
         paragraphs: [
-          "Startled by your grammatical sharpness, Weber knocks over his menu—exposing a coded shipping ledger beneath his glass! The ledger details illegal dredging payments between Dresden and northern Bohemia, but two words are smudged.",
-          "Use the <strong>Smuggling Ledger Audit</strong> below to restore the proper English articles and geographical prepositions so you can transcribe it as evidence."
+          "Weber is surprised by your sharp question, and he knocks over his menu. Under it there is a coded shipping ledger! It shows illegal payments for digging in the river between Dresden and northern Bohemia, but two words are smudged.",
+          "Use the <strong>Smuggling Ledger Audit</strong> below to fix the articles and prepositions, so that you can copy it as evidence."
         ],
         puzzle: {
           title: "Smuggling Ledger Audit",
-          instruction: "Select the grammatically accurate preposition and river article:",
+          instruction: "Type the correct preposition and article:",
           prefix: "\"Consignment boarded ",
           slots: [
             {
               id: "prep_city",
-              options: ["in Ústí nad Labem", "at Ústí nad Labem"],
+              options: ["in Ústí nad Labem", "at Ústí nad Labem", "on Ústí nad Labem"], typed: true, hint: "in / at / on + place", accept: ["at","at Ústí nad Labem","at Usti nad Labem"],
               correct: "at Ústí nad Labem"
             },
             {
@@ -2186,26 +2188,45 @@
             },
             {
               id: "art_river",
-              options: ["Elbe River", "the Elbe River"],
+              options: ["Elbe River", "the Elbe River", "an Elbe River"], typed: true, hint: "a / an / the or nothing", accept: ["the","the Elbe River"],
               correct: "the Elbe River"
             }
           ],
           suffix: " upon suspension of Article IX.\"",
-          perfectHint: "Exact! Specific railway stops take 'at' ('at Ústí nad Labem'), and river names always take 'the' ('the Elbe River').",
-          defaultHint: "Tip: Use 'at' for a specific station point along a route, and always include 'the' before river names."
+          perfectHint: "Perfect! 'at Ústí nad Labem' (a stop on the route) and 'the Elbe River' (a river takes 'the').",
+          defaultHint: "Tip: Use 'at' for a stop on a route, and use 'the' before river names."
         },
-        prompt: "Transcribe the decoded ledger into your case file:",
+        prompt: "Copy the ledger into your case file:",
         choices: [
           {
-            text: "Confirm the transcription and confront Weber.",
+            text: "Confirm your notes and face Weber.",
             evaluatePuzzle: true,
             puzzlePoints: 260,
             masteryKey: "Articles & Geographical Prepositions (the Elbe / at Ústí)",
-            debriefPass: "You correctly used 'at Ústí nad Labem' (specific station stop) and 'the Elbe River' (definite article before rivers).",
-            debriefFail: "Remember: specific train stops take 'at' ('at Ústí nad Labem'), and river names in English always take 'the' ('the Elbe River').",
+            debriefPass: "You used 'at Ústí nad Labem' (a stop on the route) and 'the Elbe River' (a river takes 'the').",
+            debriefFail: "Remember: a stop on a route takes 'at' ('at Ústí nad Labem'), and river names take 'the' ('the Elbe River').",
             successTarget: "dvorak_cornered",
-            failTarget: "dvorak_cornered"
+            failTarget: "ledger_missed"
           }
+        ]
+      },
+
+      ledger_missed: {
+        id: "ledger_missed",
+        chapter: "Act II-A · 00:04 · Dining Car",
+        title: "The Ledger Slips Away",
+        concept: "Review: Articles and Prepositions",
+        summary: "A careless note lets Weber close the ledger and walk away.",
+        art: "dining_car",
+        graphPos: { x: 465, y: 285 },
+        paragraphs: [
+          "You write the note in a hurry, and Weber reads it over your shoulder. \"That is not what I saw,\" he says, closing the ledger with a smile. \"Perhaps you should check your English before you accuse a guest.\"",
+          "He slips the ledger into his coat. Now he knows you suspect him, so he will be careful. The boot prints near the exit still point toward the rear of the train."
+        ],
+        prompt: "Where do you go next?",
+        choices: [
+          { text: "Go to the Dolní Žleb platform and question the stationmaster.", target: "platform_search", trustDelta: -5 },
+          { text: "Follow the boot prints to the rear observation lounge.", target: "observation_lounge", trustDelta: 0 }
         ]
       },
 
@@ -2218,22 +2239,22 @@
         art: "dining_car",
         graphPos: { x: 465, y: 215 },
         paragraphs: [
-          "Weber pales as you pocket the Elbe dredging ledger. \"Yes—had he still been on staff, I would have said <em>he has worked</em> there for ten years. He was dismissed last autumn!\" Weber glances nervously toward the corridor. \"He went toward the rear carriages—either onto the Dolní Žleb platform or into the rear observation lounge!\""
+          "Weber turns pale as you put the ledger in your pocket. \"Yes. If he still worked for us, I would say <em>he has worked</em> there for ten years. But he lost his job last autumn!\" Weber looks nervously at the corridor. \"He went toward the back of the train, either to the Dolní Žleb platform or to the observation lounge!\""
         ],
-        prompt: "How do you proceed with Weber's admission?",
+        prompt: "What do you do with Weber's answer?",
         choices: [
           {
-            text: "Check the Dolní Žleb platform outside to verify the courier didn't escape into the canyon.",
+            text: "Check the Dolní Žleb platform to make sure the courier did not escape into the valley.",
             target: "platform_search",
             trustDelta: 5
           },
           {
-            text: "[Bonus Branch] Use your clues to inspect the sealed Mail Car Archive before confronting the courier.",
+            text: "[Bonus] Use your clues to open the locked Mail Car Archive before you face the courier.",
             target: "mail_car_archive",
             trustDelta: 5
           },
           {
-            text: "Proceed directly to the rear observation lounge to confront the imposter.",
+            text: "Go straight to the observation lounge and face the fake courier.",
             target: "observation_lounge",
             trustDelta: 5
           }
@@ -2249,18 +2270,18 @@
         art: "dining_car",
         graphPos: { x: 390, y: 295 },
         paragraphs: [
-          "Weber suppresses a knowing smile. Because he used Past Simple (<em>worked</em>) rather than Present Perfect (<em>has worked</em>), he inadvertently revealed the courier's employment had already ended—though the clue slipped past you.",
-          "As you leave the dining car, however, you spot damp boot prints leading toward the Dolní Žleb exit and the rear lounge."
+          "Weber hides a small smile. He used the Past Simple (<em>worked</em>), not the Present Perfect (<em>has worked</em>), so he showed that the courier's job had already ended. But you did not notice it.",
+          "As you leave the dining car, you see wet boot prints leading toward the Dolní Žleb exit and the rear lounge."
         ],
         prompt: "Follow the trail:",
         choices: [
           {
-            text: "Step onto the Dolní Žleb platform to question the stationmaster.",
+            text: "Go onto the Dolní Žleb platform and question the stationmaster.",
             target: "platform_search",
             trustDelta: 0
           },
           {
-            text: "Head straight to the rear observation lounge.",
+            text: "Go straight to the rear observation lounge.",
             target: "observation_lounge",
             trustDelta: 0
           }
@@ -2277,20 +2298,20 @@
         graphPos: { x: 225, y: 380 },
         grantClue: "stationmaster_log",
         paragraphs: [
-          "Cool night air smelling of pine and river water greets you on the narrow platform of <strong>Dolní Žleb</strong>, wedged between sheer sandstone cliffs and {{the_elbe}} River.",
-          "Under the amber station lantern stands Stationmaster Marek, holding his signal logbook. \"A man in a dark coat stepped down from the rear carriage five minutes ago,\" Marek explains. \"When I asked for his papers, he {{reported_backshift}} {{at_usti}} to inspect the brakes, and he {{reported_alibi}} for the local train back to Děčín.\"",
-          "Wait: Marek's logbook proves the last local train to Děčín departed at 22:45! Notice how Marek used <strong>Reported Speech</strong> with proper past tense backshift (<em>had boarded</em> / <em>was waiting</em>)."
+          "The night air smells of pine trees and river water on the narrow platform at <strong>Dolní Žleb</strong>, between the high cliffs and {{the_elbe}} River.",
+          "Under the yellow station lamp stands Stationmaster Marek with his logbook. \"A man in a dark coat got off from the rear carriage five minutes ago,\" Marek says. \"When I asked for his papers, he {{reported_backshift}} {{at_usti}} to check the brakes, and he {{reported_alibi}} for the local train back to Děčín.\"",
+          "Wait! Marek's logbook shows that the last local train to Děčín left at 22:45! Notice how Marek used <strong>Reported Speech</strong> with a past tense one step back (<em>had boarded</em> / <em>was waiting</em>)."
         ],
-        prompt: "How do you report the stationmaster's testimony to Ambassador Horáková?",
+        prompt: "How do you tell Ambassador Horáková what the stationmaster said?",
         choices: [
           {
-            text: "\"The stationmaster told me the suspect had boarded at Ústí and claimed he was waiting for a Děčín train that already left—he's still on board!\"",
+            text: "\"The stationmaster told me the suspect had boarded at Ústí and said he was waiting for a Děčín train that had already left. He is still on the train!\"",
             target: "porter_truth",
             trustDelta: 15,
             checkSuccess: true,
             masteryKey: "Reported Speech (Past Perfect & Past Continuous Backshift)",
-            debriefPass: "Clean tense backshift! 'Boarded' shifted to Past Perfect ('had boarded'), and 'am waiting' shifted to Past Continuous ('was waiting').",
-            debriefFail: "After a past reporting verb ('told me'), shift Past Simple to Past Perfect ('had boarded') and Present Continuous to Past Continuous ('was waiting')."
+            debriefPass: "Good backshift! 'Boarded' became 'had boarded', and 'am waiting' became 'was waiting'.",
+            debriefFail: "When you report past events ('told me'), move the tenses back: 'had boarded' (Past Perfect) and 'was waiting' (Past Continuous)."
           },
           {
             text: "\"The stationmaster tells me the suspect will board at Ústí tomorrow and is waiting for a train to Prague.\"",
@@ -2311,13 +2332,13 @@
         art: "dolni_zleb",
         graphPos: { x: 390, y: 365 },
         paragraphs: [
-          "Stationmaster Marek taps his lantern against the rail. \"Exactly right. There's no road out of Dolní Žleb at midnight—and I saw him slip back inside the rear observation lounge the moment my back was turned!\""
+          "Stationmaster Marek taps his lamp on the rail. \"Exactly. There is no road out of Dolní Žleb at midnight. And I saw him go back inside the rear lounge when I looked away!\""
         ],
-        prompt: "Climb back aboard to continue the pursuit:",
+        prompt: "Get back on the train:",
         choices: [
           {
-            text: "Enter the rear observation lounge to confront the suspect.",
-            target: "observation_lounge",
+            text: "Climb back on board and decide where to go next.",
+            target: "train_hub",
             trustDelta: 5
           }
         ]
@@ -2332,13 +2353,13 @@
         art: "dolni_zleb",
         graphPos: { x: 390, y: 420 },
         paragraphs: [
-          "Marek frowns at your mixed-up tenses. \"No, friend—he <em>had already boarded</em> at Ústí, and he <em>was waiting</em> for a Děčín train that didn't exist. Look—the door to the rear observation lounge just swung shut!\""
+          "Marek frowns at your mixed-up tenses. \"No, my friend. He <em>had already boarded</em> at Ústí, and he <em>was waiting</em> for a Děčín train that did not exist. Look, the door to the rear lounge just closed!\""
         ],
-        prompt: "Climb back aboard into the rear observation lounge.",
+        prompt: "Get back on the train:",
         choices: [
           {
-            text: "Follow the suspect into the rear observation lounge.",
-            target: "observation_lounge",
+            text: "Climb back on board and decide where to go next.",
+            target: "train_hub",
             trustDelta: 0
           }
         ]
@@ -2348,36 +2369,35 @@
         id: "mail_car_archive",
         chapter: "Secret Act II-C · 00:16 · Mail Car Archive",
         title: "The Syndicate Telegraph Cipher",
-        concept: "Inverted Third Conditional & Negative Inversion",
-        summary: "Bonus challenge: decode the Hamburg syndicate telegram using Inverted Third Conditional and Negative Inversion.",
+        concept: "Third Conditional (If + had + V3, would have + V3)",
+        summary: "Use the Third Conditional to say what would have happened in the past.",
         art: "mail_archive",
         graphPos: { x: 485, y: 125 },
         grantClue: "syndicate_cipher",
         paragraphs: [
-          "Inside the dimly lit Mail Car Archive, rows of brass diplomatic pouches line the walls. Inside Weber's registered mail slot, you uncover an encrypted telegraph strip addressed to a private shipping cartel in Hamburg!",
-          "Decoding the cipher reveals the entire conspiracy using formal diplomatic inversion: {{third_conditional}}, the courier could never have boarded in Ústí! Furthermore, {{negative_inversion}} Article IX, he was paid directly through Weber's shipping account."
+          "Inside the dim Mail Car Archive, brass diplomatic pouches line the walls. In Weber's mail slot you find a coded telegraph strip addressed to a shipping company in Hamburg!",
+          "You decode it. Weber paid the courier to change Article IX. Ambassador Horáková sighs: \"If the Ministry {{had_checked}} his papers, none of this would have happened.\""
         ],
-        prompt: "How do you summarize this breakthrough for the High Commission? (Advanced C1 Bonus)",
+        prompt: "How do you answer her?",
         choices: [
           {
-            text: "\"Not only did Weber finance the courier, but had the Ministry checked his clearance, this sabotage would never have happened!\"",
-            target: "observation_lounge",
+            text: "\"You are right. If the Ministry had checked his papers, he would never have boarded the train.\"",
+            target: "train_hub",
             trustDelta: 20,
             checkSuccess: true,
-            masteryKey: "Inverted Third Conditional & Negative Inversion",
-            debriefPass: "Masterful formal syntax! 'Not only + did + subject + base verb' and 'Had + subject + past participle' both use inversion cleanly.",
-            debriefFail: "After negative adverbials like 'Not only', invert the auxiliary and subject ('Not only did Weber finance...')."
+            masteryKey: "Third Conditional (If + had + V3, would have + V3)",
+            debriefPass: "Correct: If + had + past participle, would have + past participle, for an imaginary past."
           },
           {
-            text: "\"Not only Weber financed the courier, if the Ministry checked his clearance, it won't happen.\"",
-            target: "observation_lounge",
+            text: "\"You are right. If the Ministry checked his papers, he would never board the train.\"",
+            target: "train_hub",
             trustDelta: -5,
             checkSuccess: false,
-            debriefFail: "'Not only' at the start of a clause requires question word order ('Not only did Weber finance...'), and past unreal conditions use 'Had + past participle... would have'."
+            masteryKey: "Third Conditional (If + had + V3, would have + V3)",
+            debriefFail: "For the imaginary past, use If + had + past participle ('had checked'), then would have + past participle ('would have boarded')."
           }
         ]
       },
-
       observation_lounge: {
         id: "observation_lounge",
         chapter: "Act III-A · 00:20 · Observation Lounge",
@@ -2388,23 +2408,23 @@
         graphPos: { x: 575, y: 225 },
         grantClue: "crimson_blotter",
         paragraphs: [
-          "Inside the panoramic observation lounge, a pale young man in a courier's coat stands beside a writing desk, stuffing papers into a satchel. On the table lies the blue diplomatic folder—and a fountain pen dripping crimson ink onto a blotter.",
-          "Cornered, the man raises his hands and bluffs in nervous English: \"You can't detain me! You have <em>few evidences</em> against me, and there is {{little_evidence}} that I touched that folder! Even if you search my bag, you'll find {{a_little_evidence}} of anything illegal!\"",
-          "Besides treating the uncountable noun <em>evidence</em> as plural (<em>evidences</em>), notice how he confuses <strong>little</strong> (almost none) with <strong>a little</strong> (some)."
+          "In the glass observation lounge, a pale young man in a courier's coat stands by a writing desk and pushes papers into a bag. On the table lie the blue folder and a pen that is dropping red ink onto a piece of blotting paper.",
+          "He is caught, and he raises his hands. He speaks nervous English: \"You can't stop me! You have <em>few evidences</em> against me, and there is {{little_evidence}} that I touched that folder! Even if you search my bag, you will find {{a_little_evidence}} of anything illegal!\"",
+          "Listen closely to his English: his bluff contains mistakes you can use."
         ],
-        prompt: "Expose his grammatical bluff and seize the diplomatic folder:",
+        prompt: "Show that his English is wrong and take the folder:",
         choices: [
           {
-            text: "\"First, 'evidence' is uncountable—never 'evidences.' Second, we have more than a little evidence: the Ústí ticket, your expired Ministry record, and wet ink on your cuff!\"",
+            text: "\"There is far more than a little evidence against you: the Ústí ticket, your expired Ministry record, and wet ink on your cuff!\"",
             target: "lounge_interrogation_puzzle",
             trustDelta: 15,
             checkSuccess: true,
             masteryKey: "Uncountable Nouns & Quantifiers (evidence / little vs. a little)",
-            debriefPass: "Spot-on! 'Evidence' is uncountable (no plural '-s'), and 'a little evidence' means 'some solid proof,' unlike negative 'little evidence.'",
-            debriefFail: "'Evidence' is an uncountable noun (never 'evidences'), and 'little evidence' without 'a' means almost none."
+            debriefPass: "Right! 'Evidence' is uncountable (no plural -s), and 'a little evidence' means 'some proof', not 'almost none'.",
+            debriefFail: "'Evidence' is uncountable. Say 'a little evidence' or 'pieces of evidence', never 'a few evidences'."
           },
           {
-            text: "\"You're right, we only have a few evidences and little proof—perhaps we should let you walk away.\"",
+            text: "\"There are a few evidences against you: the Ústí ticket, your expired Ministry record, and wet ink on your cuff!\"",
             target: "lounge_blunder",
             trustDelta: -15,
             checkSuccess: false,
@@ -2422,16 +2442,16 @@
         art: "observation_lounge",
         graphPos: { x: 685, y: 150 },
         paragraphs: [
-          "The imposter freezes as the conductor locks the lounge door. Before you hand him over, press him with a razor-sharp English cross-examination using proper <strong>Question Tags</strong> ({{question_tag_didnt}} / {{question_tag_did_they}})."
+          "The fake courier freezes as the conductor locks the lounge door. Before you hand him over, ask him sharp questions in English with <strong>Question Tags</strong> ({{question_tag_didnt}} / {{question_tag_did_they}})."
         ],
         puzzle: {
           title: "Interrogation Question-Tag Duel",
-          instruction: "Select the grammatically accurate question tags to trap the imposter's confession:",
+          instruction: "Type the correct question tags to catch the fake courier:",
           prefix: "\"You boarded the express at Ústí nad Labem at 23:12, ",
           slots: [
             {
               id: "tag_1",
-              options: ["did you?", "didn't you?"],
+              options: ["did you?", "didn't you?", "do you?"], typed: true, hint: "question tag", accept: ["didn't you"],
               correct: "didn't you?"
             },
             {
@@ -2442,25 +2462,25 @@
             },
             {
               id: "tag_2",
-              options: ["didn't they?", "did they?"],
+              options: ["didn't they?", "did they?", "didn't he?"], typed: true, hint: "question tag", accept: ["did they"],
               correct: "did they?"
             }
           ],
           suffix: "\"",
-          perfectHint: "Devastating accuracy! Positive Past Simple takes 'didn't you?', and negative 'nobody' takes positive plural 'did they?'.",
-          defaultHint: "Tip: Positive clauses take negative tags ('didn't you?'), while negative subjects ('nobody') take positive plural tags ('did they?')."
+          perfectHint: "Perfect! 'didn't you?' follows a positive Past Simple, and 'did they?' follows 'nobody'.",
+          defaultHint: "Tip: A positive statement takes a negative tag ('didn't you?'). A negative subject ('nobody') takes a positive tag ('did they?')."
         },
-        prompt: "Deliver your cross-examination:",
+        prompt: "Ask your questions:",
         choices: [
           {
-            text: "Deliver the cross-examination and open the blue folder.",
+            text: "Ask your questions and open the blue folder.",
             evaluatePuzzle: true,
             puzzlePoints: 280,
             masteryKey: "Question Tags (Polarity & Indefinite Pronouns)",
-            debriefPass: "Flawless tags! Positive Past Simple ('boarded') takes 'didn't you?', and negative 'nobody' takes positive plural 'did they?'.",
-            debriefFail: "Check polarity: positive 'You boarded' needs negative 'didn't you?', while negative 'nobody authorized' needs positive 'did they?'.",
+            debriefPass: "Perfect tags! 'You boarded' takes 'didn't you?', and 'nobody' takes 'did they?'.",
+            debriefFail: "Check the pattern: a positive 'You boarded' needs a negative 'didn't you?', and a negative 'nobody authorized' needs a positive 'did they?'.",
             successTarget: "lounge_deduction",
-            failTarget: "lounge_deduction"
+            failTarget: "lounge_stalemate"
           }
         ]
       },
@@ -2474,14 +2494,15 @@
         art: "observation_lounge",
         graphPos: { x: 760, y: 205 },
         paragraphs: [
-          "Broken by your relentless questioning, the imposter slumps into a velvet armchair. You snatch the blue folder from the desk—only to discover that the final page is missing!",
-          "\"Too late!\" he laughs bitterly. \"Before you caught me, I slipped the altered Article IX under the door of the Dolní Žleb signal box! The night operator is about to wire my revised text to the Dresden summit!\""
+          "You keep asking questions, and the fake courier gives up. He sits down heavily in an armchair. You take the blue folder from the desk, but the last page is missing!",
+          "\"Too late!\" he laughs. \"Before you caught me, I put the changed Article IX under the door of the Dolní Žleb signal box! The night operator is going to send my version to the summit in Dresden!\""
         ],
-        prompt: "Sprint to the Dolní Žleb signal box before the telegraph goes out!",
+        prompt: "Run to the signal box before the telegraph goes out!",
         choices: [
+          { text: "Put the Hamburg telegraph strip on the table and make him talk.", target: "lounge_confession", trustDelta: 5, requiresAnyClue: ["syndicate_cipher"] },
           {
-            text: "Race into the Dolní Žleb signal box.",
-            target: "telegraph_climax",
+            text: "Run to the Dolní Žleb signal box.",
+            target: "case_review",
             trustDelta: 10
           }
         ]
@@ -2496,15 +2517,213 @@
         art: "observation_lounge",
         graphPos: { x: 710, y: 310 },
         paragraphs: [
-          "The imposter bolts past you onto the platform and disappears up a rocky footpath into the Elbe Sandstone cliffs, leaving the empty blue folder behind. On the crimson blotter pad, a fresh ink impression reveals he already delivered an altered copy of Article IX to the Dolní Žleb signal box!"
+          "The fake courier runs past you onto the platform and escapes up a rocky path into the cliffs. He leaves the empty blue folder behind. On the blotting paper you can read fresh ink: he has already given a changed copy of Article IX to the signal box at Dolní Žleb!"
         ],
-        prompt: "Rush to the Dolní Žleb signal box immediately!",
+        prompt: "Hurry to the signal box!",
         choices: [
+          { text: "Find the Dolní Žleb stationmaster and ask him to stop the telegraph.", target: "stationmaster_help", trustDelta: 5, requiresAnyClue: ["stationmaster_log"] },
           {
-            text: "Burst into the Dolní Žleb signal box.",
-            target: "telegraph_climax",
+            text: "Run into the Dolní Žleb signal box.",
+            target: "case_review",
             trustDelta: -5
           }
+        ]
+      },
+
+      train_hub: {
+        id: "train_hub",
+        chapter: "Act II · 00:12 · The Corridor",
+        title: "The Long Corridor",
+        concept: "Your investigation: choose the order",
+        summary: "Choose which lead to follow next. You need three leads before you can confront the thief.",
+        art: "strekov_train",
+        graphPos: { x: 440, y: 230 },
+        paragraphs: [
+          "You stand in the moving corridor. Outside, the Elbe canyon is black, and the train is still stopped. Ambassador Horáková checks her watch. \"We can only wait here for a short time,\" she says. \"Where will you look next?\"",
+          "You need at least three leads before you can face the thief. Every lead gives you clues, and every clue helps you decide how the night ends."
+        ],
+        prompt: "Choose your next lead:",
+        choices: [
+          { text: "Question Envoy Weber in the dining car.", target: "dining_car_intro", trustDelta: 0 },
+          { text: "Talk to the stationmaster on the Dolní Žleb platform.", target: "platform_search", trustDelta: 0 },
+          { text: "Search Compartment 4 with Dr. Nováková.", target: "inspect_compartment", trustDelta: 5 },
+          { text: "Open the sealed Mail Car Archive. You have a clue that points there.", target: "mail_car_archive", trustDelta: 0, requiresAnyClue: ["usti_ticket", "dresden_ledger", "stationmaster_log"] },
+          { text: "You have enough leads. Confront the suspect in the observation lounge.", target: "observation_lounge", trustDelta: 0 }
+        ]
+      },
+
+      lounge_stalemate: {
+        id: "lounge_stalemate",
+        chapter: "Act III-B · 00:27 · Observation Lounge",
+        title: "The Silent Stalemate",
+        concept: "Use the evidence you found",
+        summary: "He stays silent. Your earlier clues may still break him.",
+        art: "observation_lounge",
+        graphPos: { x: 630, y: 290 },
+        paragraphs: [
+          "Your questions came out wrong, and the courier relaxes in his chair. \"You have nothing,\" he says, folding his arms. The conductor waits by the locked door, and the clock on the wall says 00:27.",
+          "You need something solid, and you need it now."
+        ],
+        prompt: "How do you break his silence?",
+        choices: [
+          { text: "Put the Hamburg telegraph strip on the table. \"Do you recognise this?\"", target: "lounge_confession", trustDelta: 5, requiresAnyClue: ["syndicate_cipher"] },
+          { text: "Show him the dredging ledger and the stationmaster's log. Let him read them.", target: "lounge_deduction", trustDelta: 5, requiresAnyClue: ["dresden_ledger", "stationmaster_log"] },
+          { text: "You have no proof. Let him go and run to the signal box.", target: "lounge_blunder", trustDelta: -10 }
+        ]
+      },
+
+      lounge_confession: {
+        id: "lounge_confession",
+        chapter: "Act III-C · 00:29 · Observation Lounge",
+        title: "The Courier Talks",
+        concept: "Reported speech: telling the Ambassador",
+        summary: "He confesses. Report his words in correct English.",
+        art: "observation_lounge",
+        graphPos: { x: 830, y: 140 },
+        paragraphs: [
+          "The courier stares at the Hamburg strip, and he stops pretending. \"Weber paid me in Hamburg,\" he whispers. \"He promised I would never go to prison.\"",
+          "Then he adds, very quietly, that the changed Article IX is already in the Dolní Žleb signal box. Ambassador Horáková opens her notebook. \"Tell me what he said, in clear English, for the official record.\""
+        ],
+        prompt: "What do you tell the Ambassador?",
+        choices: [
+          {
+            text: "\"He said that Weber had paid him in Hamburg.\"",
+            target: "case_review",
+            trustDelta: 15,
+            checkSuccess: true,
+            masteryKey: "Reported Speech (Past Perfect & Past Continuous Backshift)",
+            debriefPass: "Correct: after 'said' the tense goes one step back. 'Weber paid me' becomes 'Weber had paid him'."
+          },
+          {
+            text: "\"He said that Weber pays him in Hamburg.\"",
+            target: "case_review",
+            trustDelta: -5,
+            checkSuccess: false,
+            masteryKey: "Reported Speech (Past Perfect & Past Continuous Backshift)",
+            debriefFail: "In reported speech the tense moves back. The payment was in the past, so use 'had paid', not 'pays'."
+          }
+        ]
+      },
+
+      stationmaster_help: {
+        id: "stationmaster_help",
+        chapter: "Act III-C · 00:31 · Dolní Žleb Platform",
+        title: "The Stationmaster Steps In",
+        concept: "An earlier lead pays off",
+        summary: "Your visit to the platform now helps you stop the telegraph.",
+        art: "dolni_zleb",
+        graphPos: { x: 790, y: 335 },
+        paragraphs: [
+          "You run along the platform and find the stationmaster under a flickering lamp. He remembers you from earlier, and your talk has made him trust you.",
+          "\"The telegrapher works under my orders,\" he says. \"I can hold the line for a few minutes. But you must be quick.\" He blows his whistle and runs ahead of you."
+        ],
+        prompt: "What do you do?",
+        choices: [
+          { text: "Follow him to the signal box.", target: "case_review", trustDelta: 10 }
+        ]
+      },
+
+      case_review: {
+        id: "case_review",
+        chapter: "Act III-D · 00:32 · Observation Lounge",
+        title: "Close the Case File",
+        concept: "Review: Past Simple and Past Modals of Deduction",
+        summary: "Type the two missing forms to finish Ambassador Horáková's case file.",
+        art: "observation_lounge",
+        graphPos: { x: 560, y: 150 },
+        paragraphs: [
+          "Before the telegraph, Ambassador Horáková wants the case file written in perfect English. \"One typo, and Dresden will laugh at us,\" she says."
+        ],
+        puzzle: {
+          title: "Case File",
+          instruction: "Type the missing words. The verb in brackets is given in its basic form.",
+          prefix: "\"The courier ",
+          slots: [
+            { id: "rv_1", options: [""], correct: "boarded", typed: true, hint: "(board)", accept: ["boarded"] },
+            { id: "rv_mid", options: [" the train at Ústí at 23:12, so he "], correct: " the train at Ústí at 23:12, so he ", locked: true },
+            { id: "rv_2", options: [""], correct: "can't have escaped", typed: true, hint: "(impossible: escape)", accept: ["can't have escaped", "cannot have escaped", "couldn't have escaped"] }
+          ],
+          suffix: " through the bolted window.\"",
+          perfectHint: "Perfect.",
+          defaultHint: "Tip: a finished action at a stated time uses the Past Simple. For something that was impossible, use can't have + past participle."
+        },
+        prompt: "Sign the case file:",
+        choices: [
+          {
+            text: "Sign and send the case file.",
+            evaluatePuzzle: true,
+            puzzlePoints: 280,
+            debriefPass: "Correct: 'boarded' (finished action at a stated time) and 'can't have escaped' (logically impossible).",
+            debriefFail: "Use the Past Simple ('boarded') with a stated time like 23:12, and 'can't have + past participle' for something impossible.",
+            successTarget: "telegraph_climax",
+            failTarget: "telegraph_climax"
+          }
+        ]
+      },
+
+      telegraph_witness: {
+        id: "telegraph_witness",
+        chapter: "Act IV · 00:34 · Dolní Žleb Signal Box",
+        title: "Article IX, With a Witness",
+        concept: "First Conditional & Duration Prepositions (witness version)",
+        summary: "You hold the courier's statement. Restore Article IX so the Council believes it.",
+        art: "telegraph",
+        graphPos: { x: 880, y: 165 },
+        paragraphs: [
+          "In the stone signal box, the telegrapher is already reaching for the transmission key. You hold up the courier's signed statement, and Ambassador Horáková reads it aloud. The old man puts his hand down.",
+          "\"With this statement, the Council will listen,\" she says. \"But the correction must be perfect. One more mistake, and Weber's lawyers will say we faked it.\""
+        ],
+        puzzle: {
+          title: "Diplomatic Sentence Forge — The Witness Clause",
+          instruction: "Type the missing words for a real, binding future commitment:",
+          prefix: "\"If the courier ",
+          slots: [
+            { id: "w_1", options: [""], correct: "testifies", typed: true, hint: "testify", accept: ["testifies"] },
+            { id: "w_mid", options: [" in Dresden, the Council "], correct: " in Dresden, the Council ", locked: true },
+            { id: "w_2", options: [""], correct: "will accept", typed: true, hint: "accept (real future)", accept: ["will accept", "'ll accept"] },
+            { id: "w_mid2", options: [" the original text, and the Elbe corridor will stay clean "], correct: " the original text, and the Elbe corridor will stay clean ", locked: true },
+            { id: "w_3", options: [""], correct: "for decades", typed: true, hint: "for / since + decades", accept: ["for decades", "for"] }
+          ],
+          suffix: " to come.\"",
+          perfectHint: "Perfect.",
+          defaultHint: "Tip: real future conditions use 'If + Present Simple, ... will + verb'. Use 'for' with a span of time."
+        },
+        prompt: "Send the corrected clause together with the witness statement:",
+        choices: [
+          { text: "Transmit the clause and the statement!", evaluatePuzzle: true, isFinalClimax: true }
+        ]
+      },
+
+      telegraph_delayed: {
+        id: "telegraph_delayed",
+        chapter: "Act IV · 00:36 · Dolní Žleb Signal Box",
+        title: "Article IX, With Time to Spare",
+        concept: "First vs. Second Conditional & Duration Prepositions",
+        summary: "The stationmaster has stopped the telegraph. Choose the correct forms.",
+        art: "telegraph",
+        graphPos: { x: 880, y: 300 },
+        paragraphs: [
+          "The stationmaster arrives first and puts his lantern on the telegrapher's desk. \"Nothing leaves this box until I say so,\" he says. The telegrapher sits back and folds his hands.",
+          "Now you have time to read the altered clause carefully. The saboteur changed two verb forms and one preposition. Choose the correct words from the lists."
+        ],
+        puzzle: {
+          title: "Diplomatic Sentence Forge — Final Treaty Clause",
+          instruction: "Choose the forms for a real, binding promise and the correct word for a length of time:",
+          prefix: "\"If the Council ",
+          slots: [
+            { id: "verb_main", options: ["ratified", "ratifies", "ratify"], correct: "ratifies" },
+            { id: "mid_text", options: [" this accord tonight, the Elbe corridor "], correct: " this accord tonight, the Elbe corridor ", locked: true },
+            { id: "verb_sub", options: ["would remain", "will remain", "remained"], correct: "will remain" },
+            { id: "mid_text_2", options: [" clean and navigable "], correct: " clean and navigable ", locked: true },
+            { id: "prep_duration", options: ["since decades", "for decades", "during decades"], correct: "for decades" }
+          ],
+          suffix: " to come.\"",
+          perfectHint: "Perfect.",
+          defaultHint: "Tip: real future conditions use 'If + Present Simple, ... will + verb'. Use 'for' (not 'since') with a span of time."
+        },
+        prompt: "Give the stationmaster the signal to transmit:",
+        choices: [
+          { text: "Signal the telegrapher to transmit.", evaluatePuzzle: true, isFinalClimax: true }
         ]
       },
 
@@ -2517,18 +2736,18 @@
         art: "telegraph",
         graphPos: { x: 825, y: 225 },
         paragraphs: [
-          "Inside the stone signal box perched above the misty Elbe canyon, the night telegrapher is just reaching for the brass transmission key. You halt him just in time and examine the treaty sheet.",
-          "The saboteur altered three key words in Article IX: shifting the clause into a hypothetical, non-binding conditional instead of a real future commitment, and replacing the duration preposition with a starting-point preposition—turning an ironclad cross-border environmental accord between Ústí nad Labem and Saxony into an unenforceable wish!",
-          "Use the <strong>Diplomatic Sentence Forge</strong> below to restore all three grammatical elements before wiring the text to Dresden."
+          "In the stone signal box above the foggy Elbe valley, the night telegrapher is about to press the metal sending key. You stop him just in time and read the treaty page.",
+          "The thief changed three words in Article IX. He made the promise unreal and non-binding instead of a real future promise, and he changed 'for' to a word for a starting point. A strong treaty between Ústí nad Labem and Saxony became an empty wish!",
+          "Use the <strong>Diplomatic Sentence Forge</strong> below to fix all three parts before you send the text to Dresden."
         ],
         puzzle: {
           title: "Diplomatic Sentence Forge — Final Treaty Clause",
-          instruction: "Choose the verb forms for a real, binding future commitment (First Conditional) and the correct duration preposition:",
+          instruction: "Type the missing words for a real, binding promise and the correct word for a length of time:",
           prefix: "\"If the Council ",
           slots: [
             {
               id: "verb_main",
-              options: ["ratified", "ratifies"],
+              options: ["ratified", "ratifies", "ratify"], typed: true, hint: "ratify + the Council", accept: ["ratifies"],
               correct: "ratifies"
             },
             {
@@ -2539,7 +2758,7 @@
             },
             {
               id: "verb_sub",
-              options: ["would remain", "will remain"],
+              options: ["would remain", "will remain", "remained"], typed: true, hint: "remain (real future)", accept: ["will remain", "'ll remain"],
               correct: "will remain"
             },
             {
@@ -2550,18 +2769,18 @@
             },
             {
               id: "prep_duration",
-              options: ["since decades", "for decades"],
+              options: ["since decades", "for decades", "during decades"], typed: true, hint: "for / since + decades", accept: ["for decades", "for"],
               correct: "for decades"
             }
           ],
           suffix: " to come.\"",
-          perfectHint: "Binding First Conditional ('If + Present Simple, will + base verb') + duration preposition 'for decades'!",
-          defaultHint: "Tip: Real future conditions use 'If + Present Simple, ... will + verb'. Use 'for' (not 'since') with a span of time."
+          perfectHint: "Perfect! First Conditional ('If + Present Simple, will + verb') and 'for decades'.",
+          defaultHint: "Tip: Real future conditions use 'If + Present Simple, ... will + verb'. Use 'for' (not 'since') with a length of time."
         },
-        prompt: "Transmit the restored Article IX to the Dresden–Ústí Summit:",
+        prompt: "Send the corrected Article IX to the summit in Dresden:",
         choices: [
           {
-            text: "Transmit the restored treaty clause now!",
+            text: "Send the corrected clause now!",
             evaluatePuzzle: true,
             isFinalClimax: true
           }
@@ -2579,9 +2798,9 @@
         isEnding: true,
         endingRank: "SS-Rank · Grand Master of the Elbe Accord",
         paragraphs: [
-          "Not only did you restore Article IX in flawless English—<em>\"If the Council ratifies this accord tonight, the Elbe corridor will remain clean and navigable for decades to come\"</em>—you also wired the decoded Syndicate Telegraph Strip from the Mail Car Archive directly to Prague and Dresden!",
-          "As sunrise illuminates the sandstone spires of Dolní Žleb and the distant basalt fortress of Střekov Castle, Saxon and Czech authorities detain Envoy Lukas Weber alongside his hired courier, dismantling the river-toll cartel before the summit even opens.",
-          "Ambassador Horáková pins the Regional Diplomatic Cross to your lapel: \"Extraordinary deduction and impeccable English, Alex. The entire Ústí Region owes you a debt of gratitude.\""
+          "You fixed Article IX in perfect English: <em>\"If the Council ratifies this accord tonight, the Elbe corridor will remain clean and navigable for decades to come.\"</em> You also sent the decoded telegraph strip from the Mail Car to Prague and Dresden!",
+          "At sunrise, the light falls on the cliffs of Dolní Žleb and the towers of Střekov Castle. Saxon and Czech police arrest Lukas Weber and his courier and stop the river-toll gang before the summit even begins.",
+          "Ambassador Horáková pins a medal on your coat. \"Excellent detective work and perfect English, Alex. The whole Ústí Region thanks you.\""
         ],
         prompt: "Secret Ending Unlocked — Investigation Concluded",
         choices: [
@@ -2611,9 +2830,9 @@
         isEnding: true,
         endingRank: "S-Rank · Chief Diplomatic Linguist",
         paragraphs: [
-          "The telegraph clicks out your flawless English clause—<em>\"If the Council ratifies this accord tonight, the Elbe corridor will remain clean and navigable for decades to come\"</em>—just as first light gilds the sandstone cliffs of Dolní Žleb and the distant towers of Střekov Castle.",
-          "Ambassador Horáková beams as confirmation arrives from both Prague and Dresden. By mastering phrasal verbs, past modals of deduction, Present Perfect vs. Past Simple timelines, reported speech, question tags, and the First Conditional, you saved the treaty and earned the respect of every witness aboard.",
-          "As the <em>Bohemia Express</em> rolls smoothly across the Saxon border, your name is entered at the top of the Diplomatic Corps roster."
+          "The telegraph clicks out your perfect clause: <em>\"If the Council ratifies this accord tonight, the Elbe corridor will remain clean and navigable for decades to come.\"</em> The first light of day touches the cliffs of Dolní Žleb and the towers of Střekov Castle.",
+          "Ambassador Horáková smiles as the answers arrive from Prague and Dresden. You used phrasal verbs, past modals of deduction, tenses, reported speech, question tags and the First Conditional well, and you saved the treaty. Everyone on the train respects you now.",
+          "As the <em>Bohemia Express</em> crosses the border into Saxony, your name goes to the top of the Diplomatic Corps list."
         ],
         prompt: "Investigation Concluded",
         choices: [
@@ -2643,8 +2862,8 @@
         isEnding: true,
         endingRank: "A-Rank · Senior Diplomatic Attaché",
         paragraphs: [
-          "Your corrected transmission—<em>\"If the Council ratifies this accord tonight, the Elbe corridor will remain clean and navigable for decades to come\"</em>—reaches Dresden minutes before the morning session opens, rescuing the accord from sabotage.",
-          "Though a few clues slipped past you during the midnight stop in the Ústí Region, your decisive grammatical precision at the telegraph saved the treaty. In diplomacy, a single verb tense can safeguard an entire river valley."
+          "Your corrected message, <em>\"If the Council ratifies this accord tonight, the Elbe corridor will remain clean and navigable for decades to come,\"</em> arrives in Dresden a few minutes before the morning meeting. The treaty is safe.",
+          "You missed some clues during the night, but your careful grammar at the telegraph saved the treaty. In diplomacy, one verb tense can protect a whole river valley."
         ],
         prompt: "Investigation Concluded",
         choices: [
@@ -2674,8 +2893,8 @@
         isEnding: true,
         endingRank: "B-Rank · Technical Envoy",
         paragraphs: [
-          "Your restored Article IX is legally airtight, binding both delegations to protect the Elbe corridor for decades to come.",
-          "However, because several missteps along the route strained your rapport with Dr. Nováková and the railway staff in Dolní Žleb, Ambassador Horáková reminds you as the train departs: \"Your grammar saved the treaty, Alex—now remember that diplomacy requires tact as well as accuracy.\""
+          "Your corrected Article IX is legally strong. It makes both delegations protect the Elbe corridor for decades to come.",
+          "But during the night you made mistakes that upset Dr. Nováková and the railway staff at Dolní Žleb. As the train leaves, Ambassador Horáková says: \"Your grammar saved the treaty, Alex, but remember that diplomacy needs kindness as well as accuracy.\""
         ],
         prompt: "Investigation Concluded",
         choices: [
@@ -2705,8 +2924,8 @@
         isEnding: true,
         endingRank: "C-Rank · Junior Trainee",
         paragraphs: [
-          "The telegraph hums as your transmission goes out—still containing the hypothetical Second Conditional (<em>\"If the Council ratified... would remain\"</em>) or the faulty duration phrase (<em>\"since decades\"</em>)!",
-          "When delegates convene at dawn, legal advisors immediately point out that the clause is non-binding and ungrammatical, suspending the Elbe–Krušné hory Accord. Ambassador Horáková gazes back toward Ústí nad Labem and sighs: \"In international treaties, Alex, English precision is everything.\""
+          "The telegraph hums and your message goes out, but it still has the unreal Second Conditional (<em>\"If the Council ratified... would remain\"</em>) or the wrong phrase (<em>\"since decades\"</em>)!",
+          "At dawn the delegates meet, and the lawyers quickly see that the clause is not binding and not correct English. The treaty is stopped. Ambassador Horáková looks back toward Ústí nad Labem and sighs: \"In an international treaty, Alex, exact English is everything.\""
         ],
         prompt: "Investigation Concluded",
         choices: [
@@ -3043,6 +3262,8 @@
       scoreLedger: [],
       collectedClues: new Set(),
       masteredRules: new Set(),
+      ruleHits: {},
+      ruleSeen: {},
       inspectedVocab: new Set(),
       puzzleSelections: {},
       pendingDebrief: null,
@@ -3517,6 +3738,376 @@
       });
     }
 
+    function normAns(v) {
+      return String(v || "").toLowerCase().replace(/[\u2019`]/g, "'").replace(/[.,!?]+$/, "").replace(/\s+/g, " ").trim();
+    }
+    function slotOk(sl) {
+      if (sl.typed) return (sl.accept || [sl.correct]).some(a => normAns(a) === normAns(state.puzzleSelections[sl.id]));
+      return state.puzzleSelections[sl.id] === sl.correct;
+    }
+
+    const REVIEW_BANK = {
+      "Modals of Deduction (must have / can't have)": { before: "The window is locked from the inside, so the thief ", after: " through it.", hint: "(impossible: escape)", accept: ["can't have escaped", "cannot have escaped", "couldn't have escaped"] },
+      "Phrasal Verbs (call off / make out / make up / come across)": { before: "Dr. Nováková is honest. She would never ", after: " a story about the ticket.", hint: "(invent: make + particle)", accept: ["make up"] },
+      "Present Perfect vs. Past Simple (Active vs. Finished)": { before: "Weber ", after: " at the Ministry for ten years, and he still works there.", hint: "(work)", accept: ["has worked"] },
+      "Articles & Geographical Prepositions (the Elbe / at Ústí)": { before: "The train follows ", after: " Elbe River through the canyon.", hint: "(a / an / the)", accept: ["the"] },
+      "Reported Speech (Past Perfect & Past Continuous Backshift)": { before: "The stationmaster said, 'The man is waiting for a train.' So he said that the man ", after: " for a train.", hint: "(wait: reported speech)", accept: ["was waiting"] },
+      "Third Conditional (If + had + V3, would have + V3)": { before: "If the Ministry ", after: " his papers, he would never have boarded the train.", hint: "(check)", accept: ["had checked"] },
+      "Uncountable Nouns & Quantifiers (evidence / little vs. a little)": { before: "We have a lot of ", after: " against you: a ticket, a ledger and wet ink.", hint: "(evidence: singular or plural?)", accept: ["evidence"] },
+      "Question Tags (Polarity & Indefinite Pronouns)": { before: "Nobody saw the courier, ", after: " they?", hint: "(did / didn't)", accept: ["did"] },
+      "First vs. Second Conditional & Duration ('for' vs. 'since')": { before: "If the Council ", after: " the accord, the Elbe corridor will stay clean.", hint: "(ratify)", accept: ["ratifies"] }
+    };
+
+    function markRule(key) {
+      state.ruleHits[key] = (state.ruleHits[key] || 0) + 1;
+      if (state.ruleHits[key] >= 2) { state.masteredRules.add(key); return "mastered"; }
+      return "practised";
+    }
+    function practisedCount() {
+      return Object.keys(state.ruleHits).filter(k => state.ruleHits[k] >= 1).length;
+    }
+    function buildReviewPuzzle() {
+      const keys = Object.keys(REVIEW_BANK);
+      const hits = k => state.ruleHits[k] || 0;
+      let pool = keys.filter(k => hits(k) === 1).concat(keys.filter(k => hits(k) === 0 && state.ruleSeen[k]));
+      keys.forEach(k => { if (pool.length < 2 && hits(k) < 2 && !pool.includes(k)) pool.push(k); });
+      if (!pool.length) pool = [keys[0]];
+      const picked = pool.slice(0, 3);
+      const slots = [], reviewItems = [];
+      let prefix = "", prevAfter = "";
+      picked.forEach((k, i) => {
+        const it = REVIEW_BANK[k];
+        if (i === 0) prefix = it.before;
+        else { const mid = prevAfter + "<br><br>" + it.before; slots.push({ id: "rv_mid" + i, options: [mid], correct: mid, locked: true }); }
+        slots.push({ id: "rv_" + i, options: [""], correct: it.accept[0], typed: true, hint: it.hint, accept: it.accept });
+        reviewItems.push({ slotId: "rv_" + i, rule: k, answer: it.accept[0] });
+        prevAfter = it.after;
+      });
+      return {
+        title: "Case Review",
+        instruction: "Type the missing words. These are rules from earlier in the case. A second correct answer masters a rule.",
+        prefix, slots, suffix: prevAfter, reviewItems,
+        perfectHint: "Perfect.",
+        defaultHint: "Tip: think back to the scenes where you used these rules."
+      };
+    }
+
+    const ROUTE_EPILOGUES = {
+      witness: {
+        good: "<strong>Epilogue.</strong> In Dresden, the courier's signed statement is read into the record. Weber's lawyers ask for a break, and the Council does not give them one. Because of the statement, the corrected clause is believed, and the courier is allowed to testify instead of going to prison.",
+        bad: "<strong>Epilogue.</strong> The courier's signed statement is still in your pocket, but with a wrong treaty text nobody in Dresden will read it. Weber's lawyers say the courier was forced to confess."
+      },
+      delayed: {
+        good: "<strong>Epilogue.</strong> At Dolní Žleb the stationmaster writes in his logbook that the telegraph was held on his order. It is the first line anyone reads when the treaty is checked, and nobody in Dresden questions the correction.",
+        bad: "<strong>Epilogue.</strong> The stationmaster's logbook records that the telegraph was held for you. It also records that the corrected clause was wrong, and that is the line the newspapers print."
+      },
+      rushed: {
+        good: "<strong>Epilogue.</strong> You reached the signal box with only minutes to spare, and nobody saw the correction being written. The treaty stands, but for years people in Dresden will wonder how a stranger on the night train saved it.",
+        bad: "<strong>Epilogue.</strong> You reached the signal box with only minutes to spare, and the wrong words went to Dresden. By the time anyone checks, the night train has already left."
+      }
+    };
+    function routeEpilogue(endingId) {
+      const route = state.visitedNodes.has("lounge_confession") ? "witness" : state.visitedNodes.has("stationmaster_help") ? "delayed" : "rushed";
+      const tone = (endingId === "ending_lost_in_translation" || endingId === "ending_bureaucratic_deadlock") ? "bad" : "good";
+      return ROUTE_EPILOGUES[route][tone];
+    }
+
+    // Procedural art pass: layered ridges and pines, stars, ink hatching (šrafování), light shafts, paper grain, ornamental frame.
+    const SceneArt = (() => {
+      const cache = {};
+      const EXTERIOR = { strekov_train: 1, dolni_zleb: 1 };
+      const LIGHTS = { strekov_train: [[0.1, 0.46]], dolni_zleb: [[0.5, 0.3]], compartment: [[0.15, 0.22], [0.85, 0.22]], dining_car: [[0.2, 0.22], [0.5, 0.2], [0.8, 0.22]], observation_lounge: [[0.5, 0.2]], telegraph: [[0.5, 0.5]], mail_archive: [[0.5, 0.25]] };
+      const f1 = n => n.toFixed(1);
+      const clamp = v => Math.max(0, Math.min(1, v));
+      function rng(seed) {
+        let a = seed >>> 0;
+        return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      }
+      function ridge(r, base, amp, color, op, trees) {
+        let pts = [base - amp * (r() - 0.5), base - amp * (r() - 0.5)], disp = amp;
+        for (let i = 0; i < 7; i++) {
+          const next = [];
+          for (let j = 0; j < pts.length - 1; j++) next.push(pts[j], (pts[j] + pts[j + 1]) / 2 + (r() - 0.5) * disp);
+          next.push(pts[pts.length - 1]); pts = next; disp *= 0.55;
+        }
+        const n = pts.length - 1;
+        let d = "M0,260 ";
+        pts.forEach((y, i) => { d += "L" + f1(i / n * 900) + "," + f1(y) + " "; });
+        let out = '<path d="' + d + 'L900,260Z" fill="' + color + '" opacity="' + op + '"/>';
+        if (trees) {
+          let t = "";
+          for (let x = 4; x < 900; x += 5 + r() * 9) {
+            const y = pts[Math.round(x / 900 * n)], h = 9 + r() * 15, w = h * 0.28;
+            t += "M" + f1(x) + "," + f1(y - h) + "L" + f1(x + w) + "," + f1(y + 2) + "L" + f1(x - w) + "," + f1(y + 2) + "Z";
+          }
+          out += '<path d="' + t + '" fill="' + color + '"/>';
+        }
+        return out;
+      }
+      function hatch(r, ang, gap, dens) {
+        const dx = Math.cos(ang), dy = Math.sin(ang), nx = -dy, ny = dx;
+        let d = "";
+        for (let o = -560; o < 560; o += gap) {
+          for (let t = -620; t < 620; t += 14 + r() * 26) {
+            const len = 10 + r() * 22, x1 = 450 + nx * o + dx * t, y1 = 130 + ny * o + dy * t;
+            const x2 = x1 + dx * len, y2 = y1 + dy * len;
+            if (x1 < 0 || x1 > 900 || y1 < 0 || y1 > 260) continue;
+            if (r() > dens((x1 + x2) / 2, (y1 + y2) / 2)) continue;
+            const w = (r() - 0.5) * 1.6;
+            d += "M" + f1(x1) + "," + f1(y1) + "Q" + f1((x1 + x2) / 2 + nx * w) + "," + f1((y1 + y2) / 2 + ny * w) + " " + f1(x2) + "," + f1(y2);
+          }
+        }
+        return d;
+      }
+      function build(key, svg) {
+        let seed = 7; for (const c of key) seed = (seed * 31 + c.charCodeAt(0)) | 0;
+        const r = rng(seed), L = LIGHTS[key] || [];
+        const dark = (x, y) => {
+          let v = 0.6 * Math.pow(clamp((y - 140) / 120), 1.3) + 0.8 * Math.pow(clamp((60 - y) / 60), 1.2) + 0.9 * Math.pow(clamp((130 - Math.min(x, 900 - x)) / 130), 1.5);
+          L.forEach(([lx, ly]) => { v *= Math.min(1, Math.hypot(x - lx * 900, y - ly * 260) / 170); });
+          return Math.min(1, v) * 0.75;
+        };
+        let back = "";
+        if (EXTERIOR[key]) {
+          for (let i = 0; i < 80; i++) back += '<circle cx="' + f1(r() * 900) + '" cy="' + f1(r() * 120) + '" r="' + f1(0.4 + r() * 0.8) + '" fill="#e8f0ff" opacity="' + f1(0.25 + r() * 0.6) + '"/>';
+          back += ridge(r, 150, 46, "#1b2740", 0.95, false) + ridge(r, 178, 38, "#121b2e", 0.95, false) + ridge(r, 206, 30, "#0b121f", 0.97, true);
+        }
+        let front = '<defs><linearGradient id="sa-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity="0.24"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></linearGradient>' +
+          '<filter id="sa-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.15"/></filter></defs>';
+        if (L.length <= 2) L.forEach(([lx, ly]) => {
+          for (let k = -2; k <= 2; k++) {
+            const x = lx * 900, b = x + k * 120 + (r() - 0.5) * 30;
+            front += '<polygon points="' + f1(x - 3) + "," + f1(ly * 260) + " " + f1(x + 3) + "," + f1(ly * 260) + " " + f1(b + 34) + ",260 " + f1(b - 34) + ',260" fill="url(#sa-ray)" style="mix-blend-mode:screen" opacity="0.38"/>';
+          }
+        });
+        front += '<path d="' + hatch(r, 0.785, 5, dark) + '" stroke="#04060b" stroke-width="0.7" fill="none" stroke-linecap="round" opacity="0.5"/>';
+        front += '<path d="' + hatch(r, -0.785, 6, (x, y) => Math.pow(dark(x, y), 2.2)) + '" stroke="#04060b" stroke-width="0.6" fill="none" stroke-linecap="round" opacity="0.4"/>';
+        front += '<rect width="900" height="260" filter="url(#sa-grain)" opacity="0.2" style="mix-blend-mode:multiply"/>';
+        front += '<g fill="none" stroke="#d4af37"><rect x="5" y="5" width="890" height="250" stroke-opacity="0.38"/><rect x="10" y="10" width="880" height="240" stroke-opacity="0.16"/>';
+        [[5, 5, 1, 1], [895, 5, -1, 1], [5, 255, 1, -1], [895, 255, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+          front += '<path d="M' + cx + "," + (cy + sy * 30) + "L" + cx + "," + cy + "L" + (cx + sx * 30) + "," + cy + '" stroke-width="1.6" stroke-opacity="0.6"/><circle cx="' + (cx + sx * 15) + '" cy="' + (cy + sy * 15) + '" r="2.6" stroke-opacity="0.5"/>';
+        });
+        front += "</g>";
+        let out = back ? svg.replace(/(<\/defs>\s*<rect[^>]*\/>)/, (m) => m + back) : svg;
+        const end = out.lastIndexOf("</svg>");
+        return out.slice(0, end) + front + out.slice(end);
+      }
+      return { get(key, svg) { if (!svg) return svg; return cache[key] || (cache[key] = build(key, svg)); }, build };
+    })();
+
+    // Procedural scene effects: value-noise fog, flow-field dust, rain, lamp flicker, passing lights, sparks.
+    const SceneFX = (() => {
+      const canvas = document.createElement("canvas");
+      canvas.className = "scene-fx";
+      canvas.setAttribute("aria-hidden", "true");
+      const ctx = canvas.getContext && canvas.getContext("2d");
+      const GW = 72, GH = 40;
+      const fogC = document.createElement("canvas");
+      fogC.width = GW; fogC.height = GH;
+      const fctx = fogC.getContext && fogC.getContext("2d");
+      const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      const WARM = "255,200,120";
+      const CFG = {
+        strekov_train: { fog: [150, 170, 195, 0.6], rain: 1, glow: [[0.1, 0.46, 0.8, WARM]] },
+        dolni_zleb: { fog: [160, 175, 195, 0.55], rain: 1, glow: [[0.5, 0.3, 0.8, WARM]] },
+        compartment: { motes: 1, win: 1, glow: [[0.15, 0.22, 0.6, WARM], [0.85, 0.22, 0.6, WARM]] },
+        dining_car: { motes: 1, win: 1, glow: [[0.2, 0.22, 0.7, WARM], [0.5, 0.2, 0.7, WARM], [0.8, 0.22, 0.7, WARM]] },
+        observation_lounge: { motes: 1, win: 1, fog: [120, 140, 170, 0.28], glow: [[0.5, 0.2, 0.7, "255,220,160"]] },
+        telegraph: { motes: 1, sparks: 1, glow: [[0.5, 0.5, 0.7, WARM]] },
+        mail_archive: { motes: 1, fog: [130, 120, 110, 0.25], glow: [[0.5, 0.25, 0.6, WARM]] }
+      };
+      let W = 600, H = 340, raf = 0, cfg = null, last = 0, t0 = 0, sparkAt = 0, sparkT = -9;
+      let motes = [], drops = [], lights = [];
+
+      function hash(x, y) {
+        let h = (x * 374761393 + y * 668265263) | 0;
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+      }
+      const smooth = t => t * t * (3 - 2 * t);
+      function vnoise(x, y) {
+        const xi = Math.floor(x), yi = Math.floor(y), u = smooth(x - xi), v = smooth(y - yi);
+        const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+        return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+      }
+      function fbm(x, y) {
+        let sum = 0, amp = 0.5, f = 1;
+        for (let i = 0; i < 4; i++) { sum += amp * vnoise(x * f, y * f); f *= 2; amp *= 0.5; }
+        return sum;
+      }
+      function size() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        W = elSceneArt.clientWidth || 600;
+        H = elSceneArt.clientHeight || 340;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function init() {
+        motes = Array.from({ length: cfg.motes ? 46 : 0 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.6, p: Math.random() * 6.28 }));
+        drops = Array.from({ length: cfg.rain ? 110 : 0 }, () => ({ x: Math.random() * W * 1.2, y: Math.random() * H, len: 10 + Math.random() * 14, v: 520 + Math.random() * 300 }));
+        lights = Array.from({ length: cfg.win ? 14 : 0 }, () => ({ x: Math.random() * W, y: H * (0.2 + Math.random() * 0.65), depth: 0.3 + Math.random() * 0.7, p: Math.random() * 6.28 }));
+        sparkAt = 1.5; sparkT = -9;
+      }
+      function drawFog(t) {
+        const [r, g, b, k] = cfg.fog;
+        const img = fctx.createImageData(GW, GH);
+        for (let y = 0; y < GH; y++) {
+          for (let x = 0; x < GW; x++) {
+            const n = fbm(x * 0.07 + t * 0.05, y * 0.11 + t * 0.02);
+            const a = Math.max(0, n - 0.38) * 2.2 * k * (0.4 + 0.9 * (y / GH));
+            const i = (y * GW + x) * 4;
+            img.data[i] = r; img.data[i + 1] = g; img.data[i + 2] = b; img.data[i + 3] = Math.min(255, a * 255);
+          }
+        }
+        fctx.putImageData(img, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(fogC, 0, 0, W, H);
+      }
+      function drawGlow(t) {
+        ctx.globalCompositeOperation = "lighter";
+        cfg.glow.forEach(([gx, gy, gr, rgb], i) => {
+          const f = 0.65 + 0.35 * fbm(t * 2.2 + i * 7, i * 3);
+          const R = gr * Math.min(W, H) * 0.75, x = gx * W, y = gy * H;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+          g.addColorStop(0, "rgba(" + rgb + "," + (0.28 * f) + ")");
+          g.addColorStop(1, "rgba(" + rgb + ",0)");
+          ctx.fillStyle = g;
+          ctx.fillRect(x - R, y - R, 2 * R, 2 * R);
+        });
+        ctx.globalCompositeOperation = "source-over";
+      }
+      function drawOrbs(t, dt) {
+        ctx.globalCompositeOperation = "lighter";
+        lights.forEach(l => {
+          // slow drift (about 1/6 of the old speed) plus a noise-driven wander and a gentle bob, like floating dust
+          const a = fbm(l.x * 0.005, l.y * 0.005 + t * 0.04) * 12.566;
+          l.x += (-(0.5 + l.depth * 2.15) + Math.cos(a) * 0.4) * dt;
+          l.y += (Math.sin(a) * 0.3 + Math.sin(t * 0.6 + l.p) * 0.2) * dt;
+          if (l.x < -30) { l.x = W + 30; l.y = H * (0.2 + Math.random() * 0.65); }
+          if (l.y < 10) l.y = 10; if (l.y > H - 10) l.y = H - 10;
+          const R = 5 + l.depth * 10;
+          const pulse = 0.5 + 0.5 * Math.sin(t * 0.5 + l.p);
+          const al = (0.12 + 0.38 * l.depth) * (0.35 + 0.65 * pulse);
+          const g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, R);
+          g.addColorStop(0, "rgba(235,245,255," + al + ")");
+          g.addColorStop(0.35, "rgba(190,215,255," + (al * 0.45) + ")");
+          g.addColorStop(1, "rgba(190,215,255,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(l.x, l.y, R, 0, 6.283); ctx.fill();
+        });
+        ctx.globalCompositeOperation = "source-over";
+      }
+      function drawMotes(t, dt) {
+        motes.forEach(m => {
+          const a = fbm(m.x * 0.004, m.y * 0.004 + t * 0.03) * 12.566;
+          m.x += Math.cos(a) * 14 * dt; m.y += Math.sin(a) * 10 * dt - 3 * dt;
+          if (m.x < 0) m.x = W; if (m.x > W) m.x = 0; if (m.y < 0) m.y = H; if (m.y > H) m.y = 0;
+          ctx.fillStyle = "rgba(255,232,170," + Math.max(0, 0.18 + 0.22 * Math.sin(t * 1.4 + m.p)) + ")";
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
+        });
+      }
+      function drawRain(dt) {
+        ctx.strokeStyle = "rgba(190,210,240,0.3)"; ctx.lineWidth = 1; ctx.beginPath();
+        drops.forEach(d => {
+          d.y += d.v * dt; d.x -= d.v * 0.25 * dt;
+          if (d.y > H) { d.y = -d.len; d.x = Math.random() * W * 1.2; }
+          ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.len * 0.25, d.y + d.len);
+        });
+        ctx.stroke();
+      }
+      function drawSparks(t) {
+        if (t > sparkAt) { sparkT = t; sparkAt = t + 2.5 + Math.random() * 4; }
+        const age = t - sparkT;
+        if (age < 0.25) {
+          const a = 1 - age / 0.25;
+          ctx.fillStyle = "rgba(170,200,255," + (0.07 * a) + ")"; ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = "rgba(220,235,255," + a + ")"; ctx.lineWidth = 1.2; ctx.beginPath();
+          for (let i = 0; i < 7; i++) {
+            const ang = hash(i, Math.floor(sparkT * 10)) * 6.283, len = 14 + hash(i + 9, Math.floor(sparkT * 10)) * 30;
+            ctx.moveTo(W * 0.5, H * 0.52); ctx.lineTo(W * 0.5 + Math.cos(ang) * len, H * 0.52 + Math.sin(ang) * len);
+          }
+          ctx.stroke();
+        }
+      }
+      function frame(ts) {
+        const t = (ts - t0) / 1000, dt = Math.max(0, Math.min(0.05, t - last));
+        last = t;
+        ctx.clearRect(0, 0, W, H);
+        if (cfg.fog) drawFog(t);
+        if (cfg.glow) drawGlow(t);
+        if (cfg.win) drawOrbs(t, dt);
+        if (cfg.motes) drawMotes(t, dt);
+        if (cfg.rain) drawRain(dt);
+        if (cfg.sparks) drawSparks(t);
+        if (!reduce) raf = requestAnimationFrame(frame);
+      }
+      function set(key) {
+        if (!ctx || !fctx) return;
+        if (canvas.parentNode !== elSceneArt) elSceneArt.appendChild(canvas);
+        cancelAnimationFrame(raf);
+        cfg = CFG[key] || { motes: 1 };
+        size(); init();
+        t0 = performance.now(); last = 0;
+        if (reduce) frame(t0 + 3000); else raf = requestAnimationFrame(frame);
+      }
+      window.addEventListener("resize", () => { if (cfg && ctx) size(); });
+      return { set };
+    })();
+
+    const SAVE_KEY = "midnight_treaty_progress_v1";
+    const SAVE_FIELDS = ["currentNodeId", "history", "visitedNodes", "trust", "score", "streak", "maxStreak", "checksPassed", "checksTotal", "scoreLedger", "collectedClues", "masteredRules", "ruleHits", "ruleSeen", "inspectedVocab", "climaxRetried", "currentRankLabel", "pendingDebrief"];
+    const saveReplacer = (k, v) => (v instanceof Set ? { __set: [...v] } : v);
+    const saveReviver = (k, v) => (v && typeof v === "object" && Array.isArray(v.__set) ? new Set(v.__set) : v);
+    function saveProgress() {
+      try {
+        if (state.currentNodeId.startsWith("ending_")) { localStorage.removeItem(SAVE_KEY); return; }
+        const snap = {};
+        SAVE_FIELDS.forEach(k => { snap[k] = state[k]; });
+        localStorage.setItem(SAVE_KEY, JSON.stringify(snap, saveReplacer));
+      } catch (e) { /* storage can be blocked; the game still works */ }
+    }
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return false;
+        const snap = JSON.parse(raw, saveReviver);
+        if (!snap || !STORY_NODES[snap.currentNodeId] || snap.currentNodeId === "start") return false;
+        SAVE_FIELDS.forEach(k => { if (snap[k] !== undefined) state[k] = snap[k]; });
+        return true;
+      } catch (e) { return false; }
+    }
+    const renderNodeCore = renderNode;
+    renderNode = function (...args) { renderNodeCore(...args); saveProgress(); };
+
+    function climaxTarget() {
+      if (state.visitedNodes.has("lounge_confession")) return "telegraph_witness";
+      if (state.visitedNodes.has("stationmaster_help")) return "telegraph_delayed";
+      return "telegraph_climax";
+    }
+
+    const LEAD_NODES = ["inspect_compartment", "dining_car_intro", "platform_search", "mail_car_archive"];
+    function leadsDone() { return LEAD_NODES.filter(id => state.visitedNodes.has(id)).length; }
+    function visibleChoices(node) {
+      const list = (node.choices || []).filter(c => {
+        if (!c.target) return true;
+        if (LEAD_NODES.includes(c.target) && state.visitedNodes.has(c.target)) return false;
+        if (c.target === "observation_lounge" && leadsDone() < 3) return false;
+        if (c.requiresAnyClue && !c.requiresAnyClue.some(id => state.collectedClues.has(id))) return false;
+        return true;
+      });
+      return list.length ? list : [{ text: "Return to the corridor.", target: "train_hub", trustDelta: 0 }];
+    }
+
+    function shuffleArr(a) {
+      const r = a.slice();
+      for (let i = r.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [r[i], r[j]] = [r[j], r[i]];
+      }
+      return r;
+    }
+
     function renderPuzzle(puzzle) {
       if (!puzzle) {
         elPuzzleContainer.classList.add("hidden");
@@ -3533,11 +4124,14 @@
       puzzle.slots.forEach(slot => {
         if (slot.locked) {
           html += `<span>${slot.options[0]}</span>`;
+        } else if (slot.typed) {
+          state.puzzleSelections[slot.id] = "";
+          html += `<input type="text" data-slot-id="${slot.id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${slot.hint || "type here"}" aria-label="Type the missing words" class="mx-1 px-2.5 py-1 w-40 rounded-lg bg-brass-500/10 border border-brass-500/60 font-sans font-semibold text-xs sm:text-sm text-slate-900 dark:text-brass-300 placeholder:font-normal placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brass-500" />`;
         } else {
           state.puzzleSelections[slot.id] = "";
           const optionsHtml = [
             `<option value="" selected disabled>— select form —</option>`,
-            ...slot.options.map(opt => `<option value="${opt}">${opt}</option>`)
+            ...shuffleArr(slot.options).map(opt => `<option value="${opt}">${opt}</option>`)
           ].join("");
           html += `
             <select data-slot-id="${slot.id}" aria-label="Grammar choice" class="mx-1 px-2.5 py-1 rounded-lg bg-brass-500/15 dark:bg-brass-500/20 border border-brass-500/60 font-sans font-semibold text-xs sm:text-sm text-slate-900 dark:text-brass-300 focus:outline-none focus:ring-2 focus:ring-brass-500 cursor-pointer">
@@ -3550,6 +4144,9 @@
       html += `<p id="puzzle-feedback" class="mt-3 pt-2.5 border-t border-parchment-300/70 dark:border-midnight-700/70 font-sans text-xs text-slate-500 dark:text-slate-400">${puzzle.defaultHint || ""}</p>`;
 
       elPuzzleSentence.innerHTML = html;
+      elPuzzleSentence.querySelectorAll("input[data-slot-id]").forEach(inp => {
+        inp.addEventListener("input", () => { state.puzzleSelections[inp.getAttribute("data-slot-id")] = inp.value; });
+      });
 
       elPuzzleSentence.querySelectorAll("select[data-slot-id]").forEach(selectEl => {
         selectEl.addEventListener("change", () => {
@@ -3561,11 +4158,11 @@
           const allChosen = unlocked.every(s => Boolean(state.puzzleSelections[s.id]));
           const feedbackEl = document.getElementById("puzzle-feedback");
           if (feedbackEl && allChosen) {
-            const allRight = unlocked.every(s => state.puzzleSelections[s.id] === s.correct);
+            const allRight = false;
             feedbackEl.textContent = allRight ? puzzle.perfectHint : puzzle.defaultHint;
             feedbackEl.className = allRight
               ? "mt-3 pt-2.5 border-t border-emerald-500/30 font-sans text-xs font-medium text-emerald-700 dark:text-emerald-300"
-              : "mt-3 pt-2.5 border-t border-amber-500/30 font-sans text-xs font-medium text-amber-700 dark:text-amber-300";
+              : "mt-3 pt-2.5 border-t border-parchment-300/70 dark:border-midnight-700/70 font-sans text-xs text-slate-500 dark:text-slate-400";
           }
         });
       });
@@ -3574,6 +4171,14 @@
     function renderNode(nodeId, pushHistory = true) {
       const node = STORY_NODES[nodeId];
       if (!node) return;
+      if (nodeId === "case_review") node.puzzle = buildReviewPuzzle();
+      if (nodeId.startsWith("ending_")) {
+        if (!node.baseParagraphs) node.baseParagraphs = node.paragraphs.slice();
+        node.paragraphs = node.baseParagraphs.concat([routeEpilogue(nodeId)]);
+      }
+      (node.choices || []).forEach(c => { if (c.masteryKey) state.ruleSeen[c.masteryKey] = true; });
+      const baseChoices = visibleChoices(node);
+      const displayChoices = baseChoices.some(c => c.checkSuccess !== undefined) ? shuffleArr(baseChoices) : baseChoices;
 
       hideHoverPopupImmediate();
 
@@ -3588,7 +4193,9 @@
           checksTotal: state.checksTotal,
           scoreLedger: [...state.scoreLedger],
           collectedClues: new Set(state.collectedClues),
-          masteredRules: new Set(state.masteredRules)
+          masteredRules: new Set(state.masteredRules),
+          visitedNodes: new Set(state.visitedNodes),
+          ruleHits: { ...state.ruleHits }
         });
       }
 
@@ -3633,7 +4240,7 @@
       state.activeLens = null;
 
       // Update Artwork & Header Metadata
-      elSceneArt.innerHTML = SCENE_SVGS[node.art] || SCENE_SVGS.strekov_train;
+      elSceneArt.innerHTML = SceneArt.get(node.art, SCENE_SVGS[node.art] || SCENE_SVGS.strekov_train); elSceneArt.dataset.art = node.art || ""; SceneFX.set(node.art);
       elChapter.textContent = node.chapter;
       elConceptLabel.textContent = node.concept;
       elTitle.textContent = node.title;
@@ -3678,7 +4285,7 @@
 
       // Render Choices
       elChoicesPrompt.textContent = node.prompt || "Choose your next action:";
-      elChoicesContainer.innerHTML = node.choices
+      elChoicesContainer.innerHTML = displayChoices
         .map(
           (choice, idx) => `
           <button type="button" data-choice-idx="${idx}" class="w-full text-left p-4 rounded-xl bg-parchment-200/75 hover:bg-brass-500/15 dark:bg-midnight-800/90 dark:hover:bg-brass-500/15 border border-parchment-300 dark:border-midnight-700 hover:border-brass-500/60 transition flex items-start gap-3 group active:scale-[0.99]">
@@ -3696,7 +4303,7 @@
       elChoicesContainer.querySelectorAll("[data-choice-idx]").forEach(btn => {
         btn.addEventListener("click", () => {
           const idx = parseInt(btn.getAttribute("data-choice-idx"), 10);
-          handleChoice(node.choices[idx]);
+          handleChoice(displayChoices[idx]);
         });
       });
 
@@ -3734,13 +4341,34 @@
           return;
         }
 
-        const isCorrect = unlockedSlots.every(s => state.puzzleSelections[s.id] === s.correct);
+        if (currentNode.puzzle.reviewItems) {
+          const items = currentNode.puzzle.reviewItems;
+          let right = 0;
+          const missed = [];
+          items.forEach(it => {
+            const sl = currentNode.puzzle.slots.find(x => x.id === it.slotId);
+            if (slotOk(sl)) { right++; markRule(it.rule); } else { missed.push(it.answer); }
+          });
+          const all = right === items.length;
+          if (all) sound.chimeSuccess(); else sound.chimeError();
+          recordGrammarAttempt(all, "Case Review (" + right + "/" + items.length + ")", 120 * Math.max(right, 1));
+          state.trust = Math.max(0, Math.min(100, state.trust + (all ? 10 : right > 0 ? 3 : -5)));
+          state.pendingDebrief = {
+            passed: all,
+            rule: "Case Review",
+            text: right + " of " + items.length + " correct. " + (missed.length ? "Missed answers: " + missed.join("; ") + ". " : "") + "Rules mastered so far: " + state.masteredRules.size + "."
+          };
+          showToast("Case Review", right + " / " + items.length + " correct");
+          renderNode(climaxTarget());
+          return;
+        }
+        const isCorrect = unlockedSlots.every(slotOk);
 
         if (choice.isFinalClimax) {
           if (isCorrect) {
             sound.chimeSuccess();
             recordGrammarAttempt(true, "Article IX Restored (First Conditional & 'for decades')", 350);
-            state.masteredRules.add("First vs. Second Conditional & Duration ('for' vs. 'since')");
+            markRule("First vs. Second Conditional & Duration ('for' vs. 'since')");
             state.trust = Math.min(100, state.trust + 15);
             addScoreEvent(`Diplomatic Trust Bonus (${state.trust}% × 5)`, state.trust * 5, false);
             state.pendingDebrief = {
@@ -3749,9 +4377,9 @@
               text: "You restored the binding First Conditional ('If the Council ratifies... will remain') and used 'for decades' for a span of time."
             };
 
-            if (state.collectedClues.has("syndicate_cipher") && state.masteredRules.size >= 5) {
+            if (state.collectedClues.has("syndicate_cipher") && practisedCount() >= 5 && state.masteredRules.size >= 2) {
               renderNode("ending_grand_conspiracy");
-            } else if (state.masteredRules.size >= 5 && state.trust >= 75) {
+            } else if (practisedCount() >= 5 && state.masteredRules.size >= 2 && state.trust >= 75) {
               renderNode("ending_master_diplomat");
             } else if (state.trust < 55) {
               renderNode("ending_bureaucratic_deadlock");
@@ -3761,6 +4389,18 @@
           } else {
             sound.chimeError();
             recordGrammarAttempt(false, "Article IX Conditional / Duration Error");
+            if (!state.climaxRetried) {
+              state.climaxRetried = true;
+              state.trust = Math.max(0, state.trust - 10);
+              state.pendingDebrief = {
+                passed: false,
+                rule: "First Conditional & Duration ('for' vs. 'since')",
+                text: "Not quite. A binding treaty needs a real condition (present simple in the if-clause, 'will' in the result) and 'for' with a length of time. You have one more attempt before the telegrapher transmits."
+              };
+              showToast("One more attempt", "Fix Article IX before it is transmitted.");
+              renderNode(currentNode.id, false);
+              return;
+            }
             state.trust = Math.max(0, state.trust - 20);
             state.pendingDebrief = {
               passed: false,
@@ -3775,7 +4415,7 @@
         if (isCorrect) {
           sound.chimeSuccess();
           recordGrammarAttempt(true, choice.masteryKey || "Interactive Grammar Puzzle", choice.puzzlePoints || 250);
-          if (choice.masteryKey) state.masteredRules.add(choice.masteryKey);
+          if (choice.masteryKey) markRule(choice.masteryKey);
           state.trust = Math.min(100, state.trust + 10);
           state.pendingDebrief = {
             passed: true,
@@ -3806,9 +4446,9 @@
       if (choice.checkSuccess === true) {
         sound.chimeSuccess();
         recordGrammarAttempt(true, choice.masteryKey || "Linguistic Deduction", 220);
-        if (choice.masteryKey && !state.masteredRules.has(choice.masteryKey)) {
-          state.masteredRules.add(choice.masteryKey);
-          showToast("Concept Mastered", `${choice.masteryKey} (+${Math.round(220 * getStreakMultiplier())} PTS)`);
+        if (choice.masteryKey) {
+          const lvl = markRule(choice.masteryKey);
+          showToast(lvl === "mastered" ? "Concept Mastered" : "Concept Practised", `${choice.masteryKey} (+${Math.round(220 * getStreakMultiplier())} PTS)` + (lvl === "mastered" ? "" : " Get it right once more in the case review to master it."));
         }
         if (choice.debriefPass) {
           state.pendingDebrief = {
@@ -3850,6 +4490,8 @@
       state.scoreLedger = prev.scoreLedger;
       state.collectedClues = prev.collectedClues;
       state.masteredRules = prev.masteredRules;
+      if (prev.visitedNodes) state.visitedNodes = prev.visitedNodes;
+      if (prev.ruleHits) state.ruleHits = { ...prev.ruleHits };
       state.pendingDebrief = null;
       renderNode(prev.nodeId, false);
     }
@@ -3860,6 +4502,9 @@
       state.history = [];
       state.visitedNodes = new Set(["start"]);
       state.trust = 60;
+      state.climaxRetried = false;
+      state.ruleHits = {};
+      state.ruleSeen = {};
       state.score = 0;
       state.streak = 0;
       state.maxStreak = 0;
@@ -4035,9 +4680,12 @@
       const filterBar = document.getElementById("nb-rules-filter");
       const rulesContainer = document.getElementById("notebook-rules-list");
 
+      const hitsOf = r => state.ruleHits[r.key] || 0;
+      const practisedCountNb = ALL_GRAMMAR_RULES.filter(r => hitsOf(r) >= 1 && !state.masteredRules.has(r.key)).length;
       const filters = [
         { id: "all", label: isCz ? `Vše (${ALL_GRAMMAR_RULES.length})` : `All (${ALL_GRAMMAR_RULES.length})` },
         { id: "mastered", label: isCz ? `Zvládnuto (${state.masteredRules.size})` : `Mastered (${state.masteredRules.size})` },
+        { id: "practised", label: isCz ? `Procvičeno (${practisedCountNb})` : `Practised (${practisedCountNb})` },
         { id: "unmastered", label: isCz ? "K procvičení" : "Study Reference" }
       ];
 
@@ -4067,6 +4715,7 @@
       const visibleRules = ALL_GRAMMAR_RULES.filter(r => {
         const unlocked = state.masteredRules.has(r.key);
         if (state.notebookRuleFilter === "mastered") return unlocked;
+        if (state.notebookRuleFilter === "practised") return !unlocked && hitsOf(r) >= 1;
         if (state.notebookRuleFilter === "unmastered") return !unlocked;
         return true;
       });
@@ -4074,17 +4723,20 @@
       rulesContainer.innerHTML = visibleRules
         .map(r => {
           const unlocked = state.masteredRules.has(r.key);
+          const practised = !unlocked && hitsOf(r) >= 1;
           const titleText = isCz && r.titleCz ? r.titleCz : r.key;
           const descText = isCz && r.descCz ? r.descCz : r.desc;
           return `
             <div class="p-3.5 rounded-xl border ${
               unlocked
                 ? "bg-emerald-500/10 border-emerald-500/40"
-                : "bg-parchment-200/45 dark:bg-midnight-800/55 border-parchment-300 dark:border-midnight-700"
+                : practised
+                  ? "bg-amber-500/10 border-amber-500/40"
+                  : "bg-parchment-200/45 dark:bg-midnight-800/55 border-parchment-300 dark:border-midnight-700"
             }">
               <div class="flex items-center justify-between gap-2 mb-1">
                 <span class="text-[11px] font-mono font-bold ${unlocked ? "text-emerald-700 dark:text-emerald-300" : "text-brass-600 dark:text-brass-400"}">
-                  ${unlocked ? (isCz ? "✓ Zvládnuto" : "✓ Mastered") : (isCz ? "Přehled gramatiky" : "Study Reference")}
+                  ${unlocked ? (isCz ? "✓ Zvládnuto" : "✓ Mastered") : practised ? (isCz ? "◐ Procvičeno 1/2 · ještě jedna správná odpověď" : "◐ Practised 1/2 · one more correct answer to master it") : (isCz ? "Přehled gramatiky" : "Study Reference")}
                 </span>
               </div>
               <p class="text-sm font-bold text-slate-900 dark:text-parchment-100">${titleText}</p>
@@ -4250,10 +4902,10 @@
     }
 
     function computeProjectedRank() {
-      if (state.collectedClues.has("syndicate_cipher") && state.masteredRules.size >= 5) return "SS-Rank · Grand Master";
-      if (state.masteredRules.size >= 5 && state.trust >= 75) return "S-Rank · Chief Linguist";
-      if (state.masteredRules.size >= 3 && state.trust >= 60) return "A-Rank · Senior Attaché";
-      if (state.masteredRules.size >= 2) return "B-Rank · Technical Envoy";
+      if (state.collectedClues.has("syndicate_cipher") && practisedCount() >= 5 && state.masteredRules.size >= 2) return "SS-Rank · Grand Master";
+      if (practisedCount() >= 5 && state.masteredRules.size >= 2 && state.trust >= 75) return "S-Rank · Chief Linguist";
+      if (practisedCount() >= 4 && state.masteredRules.size >= 1 && state.trust >= 60) return "A-Rank · Senior Attaché";
+      if (practisedCount() >= 2) return "B-Rank · Technical Envoy";
       return "C-Rank · Junior Trainee";
     }
 
@@ -4496,189 +5148,131 @@
       sound.click();
       document.getElementById("modal-options").classList.add("hidden");
     });
-    document.getElementById("opt-lang-en").addEventListener("click", () => {
-      sound.click();
-      setExplanationLanguage("en");
-    });
-    document.getElementById("opt-lang-cz").addEventListener("click", () => {
-      sound.click();
-      setExplanationLanguage("cz");
-    });
-    document.getElementById("opt-theme-dark").addEventListener("click", () => {
-      sound.click();
-      document.documentElement.classList.add("dark");
-      savePreferences();
-      syncOptionsUI();
-    });
-    document.getElementById("opt-theme-light").addEventListener("click", () => {
-      sound.click();
-      document.documentElement.classList.remove("dark");
-      savePreferences();
-      syncOptionsUI();
-    });
-    document.getElementById("opt-sound-toggle").addEventListener("click", () => {
-      sound.enabled = !sound.enabled;
-      savePreferences();
-      syncOptionsUI();
-      if (sound.enabled) sound.click();
-    });
 
-    function toggleBackgroundMusic() {
-      sound.musicEnabled = !sound.musicEnabled;
-      if (sound.musicEnabled) {
-        sound.startMusic();
-        showToast("Background Music On", "Slow nocturnal D-minor chamber score active.");
-      } else {
-        sound.stopMusic();
-        showToast("Background Music Muted", "Ambient score paused.");
+    document.getElementById("btn-download-html").addEventListener("click", () => {
+      sound.chimeSuccess();
+      const clone = document.documentElement.cloneNode(true);
+      clone.classList.add("dark");
+      clone.querySelectorAll("[data-modal-backdrop]").forEach(m => m.classList.add("hidden"));
+      const toastEl = clone.querySelector("#toast-banner");
+      if (toastEl) {
+        toastEl.classList.add("translate-y-24", "opacity-0");
+        toastEl.classList.remove("translate-y-0", "opacity-100");
       }
+      const popupEl = clone.querySelector("#vocab-hover-popup");
+      if (popupEl) {
+        popupEl.classList.remove("popup-visible");
+        popupEl.classList.add("popup-hidden");
+      }
+      const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Export Complete", "Downloaded index.html — ready to upload to GitHub!");
+    });
+    document.getElementById("opt-lang-en").addEventListener("click", () => { sound.click(); setExplanationLanguage("en"); });
+    document.getElementById("opt-lang-cz").addEventListener("click", () => { sound.click(); setExplanationLanguage("cz"); });
+
+    function setTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
       savePreferences();
       syncOptionsUI();
     }
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      sound.click();
+      setTheme(!document.documentElement.classList.contains("dark"));
+    });
+    document.getElementById("opt-theme-dark").addEventListener("click", () => { sound.click(); setTheme(true); });
+    document.getElementById("opt-theme-light").addEventListener("click", () => { sound.click(); setTheme(false); });
 
-    document.getElementById("btn-music").addEventListener("click", toggleBackgroundMusic);
-    document.getElementById("opt-music-toggle").addEventListener("click", toggleBackgroundMusic);
-
+    function toggleSound() {
+      sound.enabled = !sound.enabled;
+      if (sound.enabled) sound.click();
+      savePreferences();
+      syncOptionsUI();
+    }
+    function toggleMusic() {
+      sound.musicEnabled = !sound.musicEnabled;
+      if (sound.musicEnabled) sound.startMusic(); else sound.stopMusic();
+      savePreferences();
+      syncOptionsUI();
+    }
+    document.getElementById("btn-sound").addEventListener("click", toggleSound);
+    document.getElementById("opt-sound-toggle").addEventListener("click", toggleSound);
+    document.getElementById("btn-music").addEventListener("click", toggleMusic);
+    document.getElementById("opt-music-toggle").addEventListener("click", toggleMusic);
     document.getElementById("opt-music-volume").addEventListener("input", (e) => {
-      const val = parseInt(e.target.value, 10) / 100;
-      sound.setMusicVolume(val);
-      if (sound.musicEnabled && !sound.musicPlaying) {
-        sound.startMusic();
-      }
+      sound.setMusicVolume(parseInt(e.target.value, 10) / 100);
       savePreferences();
       syncOptionsUI();
     });
-
     document.getElementById("opt-custom-audio").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       sound.loadCustomTrack(file);
-      savePreferences();
+      const status = document.getElementById("opt-custom-audio-status");
+      if (status) status.textContent = "Playing: " + file.name;
       syncOptionsUI();
-      const statusEl = document.getElementById("opt-custom-audio-status");
-      if (statusEl) {
-        statusEl.textContent = `♪ Playing custom track: ${file.name}`;
-        statusEl.classList.remove("hidden");
-      }
-      showToast("Custom Track Loaded", `Playing "${file.name}" in loop.`);
     });
 
-    // Scoreboard Controls
-    document.getElementById("btn-scoreboard").addEventListener("click", () => {
-      sound.click();
-      openScoreboardModal("current");
-    });
-    document.getElementById("btn-close-scoreboard").addEventListener("click", () => {
-      document.getElementById("modal-scoreboard").classList.add("hidden");
-    });
+    const showModal = (id) => document.getElementById(id).classList.remove("hidden");
+    const hideModal = (id) => document.getElementById(id).classList.add("hidden");
+    document.getElementById("btn-notebook").addEventListener("click", () => { sound.click(); openNotebookModal(); });
+    document.getElementById("btn-close-notebook").addEventListener("click", () => hideModal("modal-notebook"));
+    document.getElementById("btn-map").addEventListener("click", () => { sound.click(); openStoryMapModal(); });
+    document.getElementById("btn-close-map").addEventListener("click", () => hideModal("modal-map"));
+    document.getElementById("btn-scoreboard").addEventListener("click", () => { sound.click(); openScoreboardModal("current"); });
+    document.getElementById("btn-close-scoreboard").addEventListener("click", () => hideModal("modal-scoreboard"));
     document.getElementById("tab-score-current").addEventListener("click", () => switchScoreboardTab("current"));
-    document.getElementById("tab-score-leaderboard").addEventListener("click", () => switchScoreboardTab("leaderboard"));
+    document.getElementById("tab-score-leaderboard").addEventListener("click", () => { renderLeaderboardTable(); switchScoreboardTab("leaderboard"); });
     document.getElementById("btn-save-score").addEventListener("click", recordCurrentRunToLeaderboard);
     document.getElementById("btn-copy-report").addEventListener("click", copyDossierReport);
     document.getElementById("btn-reset-leaderboard").addEventListener("click", () => {
-      sound.click();
-      saveLeaderboardData([...DEFAULT_LEADERBOARD]);
+      saveLeaderboardData(DEFAULT_LEADERBOARD.slice());
       renderLeaderboardTable();
-      showToast("Leaderboard Reset", "Restored regional envoy benchmarks.");
+      showToast("Leaderboard Reset", "Default entries restored.");
     });
 
-    // Notebook & Map Modal Controls
-    document.getElementById("btn-notebook").addEventListener("click", () => {
-      sound.click();
-      openNotebookModal();
+    document.querySelectorAll("[data-modal-backdrop]").forEach(m => {
+      m.addEventListener("click", (e) => { if (e.target === m) closeAllModals(); });
     });
-    document.getElementById("btn-close-notebook").addEventListener("click", () => {
-      document.getElementById("modal-notebook").classList.add("hidden");
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeAllModals(); hideHoverPopupImmediate(); }
     });
 
-    document.getElementById("btn-map").addEventListener("click", () => {
-      sound.click();
-      openStoryMapModal();
-    });
-    document.getElementById("btn-close-map").addEventListener("click", () => {
-      document.getElementById("modal-map").classList.add("hidden");
-    });
-
-    // Close modals when clicking the dark backdrop
-    document.querySelectorAll("[data-modal-backdrop]").forEach(backdrop => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) {
-          closeAllModals();
-        }
-      });
-    });
-
-    // Header Sound Toggle
-    document.getElementById("btn-sound").addEventListener("click", () => {
-      sound.enabled = !sound.enabled;
-      savePreferences();
-      syncOptionsUI();
-      if (sound.enabled) sound.click();
-    });
-
-    // Header Theme Toggle
-    document.getElementById("btn-theme").addEventListener("click", () => {
-      sound.click();
-      document.documentElement.classList.toggle("dark");
-      savePreferences();
-      syncOptionsUI();
-    });
-
-    // Rewind & Restart Controls
-    elStepBack.addEventListener("click", rewindStep);
-
+    document.getElementById("btn-step-back").addEventListener("click", rewindStep);
+    const elRestartBar = document.getElementById("restart-confirm-bar");
     document.getElementById("btn-restart-trigger").addEventListener("click", () => {
       sound.click();
-      const bar = document.getElementById("restart-confirm-bar");
-      bar.classList.remove("hidden");
-      bar.classList.add("flex");
+      elRestartBar.classList.remove("hidden");
+      elRestartBar.classList.add("flex");
     });
-
     document.getElementById("btn-restart-cancel").addEventListener("click", () => {
-      const bar = document.getElementById("restart-confirm-bar");
-      bar.classList.add("hidden");
-      bar.classList.remove("flex");
+      elRestartBar.classList.add("hidden");
+      elRestartBar.classList.remove("flex");
     });
-
     document.getElementById("btn-restart-confirm").addEventListener("click", resetStory);
 
-    // Keyboard shortcuts (Esc to close modals/popups; 1-4 for choices when no input/modal is active)
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeAllModals();
-        hideHoverPopupImmediate();
-        elLens.classList.add("hidden");
-        state.activeLens = null;
-        return;
-      }
+    // Browsers block audio until the first interaction.
+    const startAudioOnce = () => {
+      if (sound.musicEnabled) sound.startMusic();
+      document.removeEventListener("pointerdown", startAudioOnce);
+      document.removeEventListener("keydown", startAudioOnce);
+    };
+    document.addEventListener("pointerdown", startAudioOnce);
+    document.addEventListener("keydown", startAudioOnce);
 
-      const activeTag = document.activeElement?.tagName;
-      if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") return;
-      if (isAnyModalOpen()) return;
-
-      if (["1", "2", "3", "4"].includes(e.key)) {
-        const index = parseInt(e.key, 10) - 1;
-        const buttons = elChoicesContainer.querySelectorAll("button");
-        if (buttons[index]) buttons[index].click();
-      }
-    });
-
-    // Initialize preferences and opening passage on load
-    window.addEventListener("DOMContentLoaded", () => {
-      loadPreferences();
-      renderNode("start", false);
-
-      // Start mysterious background score gently on first user interaction (browser autoplay policy)
-      const unlockAudio = () => {
-        if (sound.musicEnabled && !sound.musicPlaying) {
-          sound.startMusic();
-        }
-        window.removeEventListener("pointerdown", unlockAudio);
-        window.removeEventListener("keydown", unlockAudio);
-      };
-      window.addEventListener("pointerdown", unlockAudio, { once: true });
-      window.addEventListener("keydown", unlockAudio, { once: true });
-    });
+    loadPreferences();
+    renderEvidenceTray();
+    const resumed = loadProgress();
+    renderNode(resumed ? state.currentNodeId : "start", false);
+    if (resumed) showToast("Progress restored", "Welcome back. Use Restart to begin again.");
   </script>
 </body>
 </html>
